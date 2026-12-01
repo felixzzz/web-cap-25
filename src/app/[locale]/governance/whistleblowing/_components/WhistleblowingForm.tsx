@@ -41,16 +41,18 @@ const contactFormSchema = z.object({
   lastname: z.string().min(2, {
     message: "Last name must be at least 2 characters.",
   }),
-  email: z.string().email().max(30, {
-    message: "Email must not be longer than 30 characters.",
+  email: z.string().email().max(254, {
+    message: "Email must not be longer than 254 characters.",
   }),
-  country: z.string({
-    required_error: "Please select a country.",
+  country: z.string().min(1, {
+    message: "Please select a country.",
   }),
-  topic_id: z.string({
-    required_error: "Please select a topic.",
+  topic_id: z.string().min(1, {
+    message: "Please select a topic.",
   }),
-  message: z.string(),
+  message: z.string().min(1, {
+    message: "Please enter your message.",
+  }),
 })
 
 type ContactFormValues = z.infer<typeof contactFormSchema>
