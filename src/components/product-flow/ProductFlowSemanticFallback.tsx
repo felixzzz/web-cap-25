@@ -85,29 +85,6 @@ export const ProductFlowSemanticFallback: React.FC<ProductFlowSemanticFallbackPr
   const nodes = PRODUCT_FLOW_2_DATA.nodes
   const isId = locale === "id"
 
-  // Prepare Schema.org ItemList for structured search indexing
-  const schemaItemList = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": isId
-      ? "Alur Proses & Katalog Produk Petrokimia Chandra Asri"
-      : "Chandra Asri Petrochemical Process Flow & Product Catalog",
-    "description": isId
-      ? PRODUCT_FLOW_2_DATA.meta.description.id
-      : PRODUCT_FLOW_2_DATA.meta.description.en,
-    "numberOfItems": Object.keys(nodes).length,
-    "itemListElement": Object.values(nodes).map((node, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "item": {
-        "@type": "Product",
-        "name": node.fullName || node.name,
-        "description": node.definition?.[locale] || node.mainFunction?.[locale] || node.name,
-        "category": node.category,
-      },
-    })),
-  }
-
   const getCategoryLabel = (category: string) => {
     switch (category) {
       case "feedstock":
@@ -130,12 +107,6 @@ export const ProductFlowSemanticFallback: React.FC<ProductFlowSemanticFallbackPr
       }
       className={visuallyHidden ? `sr-only ${className}` : `w-full mt-6 ${className}`}
     >
-      {/* Schema.org Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaItemList) }}
-      />
-
       {/* Semantic Content Tree: Fully readable by Search Engines & Screen Readers */}
       <div className={visuallyHidden ? "sr-only" : "space-y-6"}>
         <header>
