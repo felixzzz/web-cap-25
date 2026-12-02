@@ -163,6 +163,10 @@ export default function Navbar({ isBackgroundWhite = false, children, disableLan
             label: tNavbar("governance"),
           },
           {
+            href: "/sustainability/procycle",
+            label: tNavbar("procycle"),
+          },
+          {
             href: "/sustainability/circular-economy-and-partnership",
             label: tNavbar("circular_economy_and_partnership"),
           },
