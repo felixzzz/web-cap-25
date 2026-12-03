@@ -18,11 +18,16 @@ export const ProductionFlowBlock: React.FC<ProductionFlowBlockProps> = ({
     data.description_en,
     data.description_id
   )
+  const shouldShowDiagram = data.show_diagram !== false
 
   return (
     <section className="py-12 md:py-16">
       <div className="container">
-        <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start md:gap-10">
+        <div
+          className={`grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start md:gap-10 ${
+            shouldShowDiagram ? "mb-10" : ""
+          }`}
+        >
           <div className="md:col-span-7">
             <div
               className="text-sm leading-relaxed text-slate-700 md:text-base md:leading-[1.7] [&_p]:mb-3 [&_p:last-child]:mb-0"
@@ -36,7 +41,9 @@ export const ProductionFlowBlock: React.FC<ProductionFlowBlockProps> = ({
           </div>
         </div>
 
-        <ChemicalProductionFlowInteractive locale={locale} />
+        {shouldShowDiagram && (
+          <ChemicalProductionFlowInteractive locale={locale} />
+        )}
       </div>
     </section>
   )

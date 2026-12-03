@@ -7,6 +7,7 @@ import { TabSwitcherBlock } from "./blocks/TabSwitcherBlock"
 import { AsterHighlightCardBlock } from "./blocks/AsterHighlightCardBlock"
 import { ProductGridBlock } from "./blocks/ProductGridBlock"
 import { ProductionFlowBlock } from "./blocks/ProductionFlowBlock"
+import { ProductionFlowDiagramBlock } from "./blocks/ProductionFlowDiagramBlock"
 import { FacilitiesGridBlock } from "./blocks/FacilitiesGridBlock"
 import { VideoSectionBlock } from "./blocks/VideoSectionBlock"
 import { ZigzagFeatureListBlock } from "./blocks/ZigzagFeatureListBlock"
@@ -76,6 +77,14 @@ export const BlockRenderer: React.FC<BlockRendererProps> = ({
           case "production_flow":
             return (
               <ProductionFlowBlock
+                key={block.id}
+                data={block.data}
+                locale={locale}
+              />
+            )
+          case "production_flow_diagram":
+            return (
+              <ProductionFlowDiagramBlock
                 key={block.id}
                 data={block.data}
                 locale={locale}

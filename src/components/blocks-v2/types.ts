@@ -82,7 +82,15 @@ export interface ProductionFlowData {
   title_id: string
   description_en: string
   description_id: string
+  show_diagram?: boolean
   interactive_slug?: string
+}
+
+export interface ProductionFlowDiagramData {
+  title_en?: string
+  title_id?: string
+  interactive_slug?: string
+  show_legend?: boolean
 }
 
 export interface FacilityGridItem {
@@ -142,6 +150,11 @@ export type PageBlock =
   | { id: string; type: "aster_highlight_card"; data: AsterHighlightCardData }
   | { id: string; type: "product_grid"; data: ProductGridData }
   | { id: string; type: "production_flow"; data: ProductionFlowData }
+  | {
+      id: string
+      type: "production_flow_diagram"
+      data: ProductionFlowDiagramData
+    }
   | { id: string; type: "facilities_grid"; data: FacilitiesGridData }
   | { id: string; type: "video_section"; data: VideoSectionData }
   | { id: string; type: "zigzag_feature_list"; data: ZigzagFeatureListData }
