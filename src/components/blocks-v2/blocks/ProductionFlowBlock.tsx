@@ -24,9 +24,10 @@ export const ProductionFlowBlock: React.FC<ProductionFlowBlockProps> = ({
       <div className="container">
         <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start md:gap-10">
           <div className="md:col-span-7">
-            <p className="text-sm leading-relaxed text-slate-700 md:text-base md:leading-[1.7]">
-              {description}
-            </p>
+            <div
+              className="text-sm leading-relaxed text-slate-700 md:text-base md:leading-[1.7] [&_p]:mb-3 [&_p:last-child]:mb-0"
+              dangerouslySetInnerHTML={{ __html: description }}
+            />
           </div>
           <div className="md:col-span-5 md:text-right">
             <h2 className="text-2xl font-bold leading-snug text-slate-900 md:text-[32px]">

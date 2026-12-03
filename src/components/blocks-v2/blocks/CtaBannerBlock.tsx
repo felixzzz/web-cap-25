@@ -9,11 +9,23 @@ interface CtaBannerBlockProps {
   locale: Locale
 }
 
-const BRAND_LABEL_MAP: Record<string, string> = {
-  "chandra-asri": "Chandra Asri",
-  aster: "Aster",
-  cdi: "Chandra Daya Investasi",
-  cass: "Chandra Asri Sentral Solusi",
+const BRAND_LOGO_MAP: Record<string, { src: string; alt: string }> = {
+  "chandra-asri": {
+    src: "/images/our-business-v2/logos/logo-chandra-asri-white.png",
+    alt: "Chandra Asri",
+  },
+  aster: {
+    src: "/images/our-business-v2/logos/logo-aster-white.png",
+    alt: "Aster",
+  },
+  cdi: {
+    src: "/images/our-business-v2/logos/logo-cdi-white.png",
+    alt: "Chandra Daya Investasi",
+  },
+  cass: {
+    src: "/images/our-business-v2/logos/logo-cass-white.png",
+    alt: "Chandra Asri Sentral Solusi",
+  },
 }
 
 export const CtaBannerBlock: React.FC<CtaBannerBlockProps> = ({
@@ -30,7 +42,8 @@ export const CtaBannerBlock: React.FC<CtaBannerBlockProps> = ({
   const href = resolveLocaleHref(locale, data.cta_url)
   const isExternal = href.startsWith("http://") || href.startsWith("https://")
   const bgImage = resolveBlockImage(data.background_image)
-  const brandLabel = BRAND_LABEL_MAP[data.brand || "chandra-asri"] || "Chandra Asri"
+  const brandKey = data.brand || "chandra-asri"
+  const brandLogo = BRAND_LOGO_MAP[brandKey]
 
   return (
     <section className="py-10 md:py-16">
@@ -44,19 +57,27 @@ export const CtaBannerBlock: React.FC<CtaBannerBlockProps> = ({
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A1D3D]/85 via-[#0F274D]/80 to-[#0A1D3D]/90" />
 
           <div className="relative z-10 mx-auto max-w-3xl">
-            <div className="mb-4 inline-flex items-center gap-2.5">
-              <span className="inline-block h-6 w-6 rounded-full bg-white/90 ring-4 ring-white/20" />
-              <span className="text-lg font-semibold tracking-tight text-white">
-                {brandLabel}
-              </span>
+            <div className="mb-4 flex justify-center">
+              {brandLogo ? (
+                <img
+                  src={brandLogo.src}
+                  alt={brandLogo.alt}
+                  className="h-12 w-auto object-contain md:h-14"
+                />
+              ) : (
+                <span className="text-lg font-semibold tracking-tight text-white">
+                  {brandKey}
+                </span>
+              )}
             </div>
 
             <h2 className="text-2xl font-bold leading-snug text-white md:text-4xl">
               {title}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 md:text-base">
-              {description}
-            </p>
+            <div
+              className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 md:text-base [&_p]:mb-2 [&_p:last-child]:mb-0"
+              dangerouslySetInnerHTML={{ __html: description }}
+            />
 
             <div className="mt-8">
               <Link

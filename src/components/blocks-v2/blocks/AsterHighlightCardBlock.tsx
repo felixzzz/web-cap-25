@@ -51,11 +51,12 @@ export const AsterHighlightCardBlock: React.FC<
                 </div>
               </div>
 
-              <div className="mt-10 flex items-center gap-2.5">
-                <span className="inline-block h-6 w-6 rounded-full bg-white/95 ring-4 ring-white/20" />
-                <span className="text-lg font-semibold tracking-tight text-white">
-                  Aster
-                </span>
+              <div className="mt-10">
+                <img
+                  src="/images/our-business-v2/logos/logo-aster-white.png"
+                  alt="Aster"
+                  className="h-11 w-auto object-contain"
+                />
               </div>
             </div>
 

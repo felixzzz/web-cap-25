@@ -23,8 +23,10 @@ export function pickList(
   return en && en.length > 0 ? en : id || []
 }
 
+const FALLBACK_BLOCK_IMAGE = "/img/bg/default-bg.webp"
+
 export function resolveBlockImage(path?: string | null): string {
-  if (!path) return "/img/placeholder.jpg"
+  if (!path) return FALLBACK_BLOCK_IMAGE
   if (
     path.startsWith("http://") ||
     path.startsWith("https://") ||
@@ -33,7 +35,7 @@ export function resolveBlockImage(path?: string | null): string {
   ) {
     return path
   }
-  return assetUrl(path) || "/img/placeholder.jpg"
+  return assetUrl(path) || FALLBACK_BLOCK_IMAGE
 }
 
 export function resolveLocaleHref(locale: Locale, href?: string | null): string {

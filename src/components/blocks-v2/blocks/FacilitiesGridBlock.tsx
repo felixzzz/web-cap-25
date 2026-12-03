@@ -43,9 +43,10 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
                 <h3 className="mt-4 text-base font-bold text-slate-900">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 md:text-[13px]">
-                  {description}
-                </p>
+                <div
+                  className="mt-2 text-xs leading-relaxed text-slate-600 md:text-[13px] [&_p]:mb-1.5 [&_p:last-child]:mb-0"
+                  dangerouslySetInnerHTML={{ __html: description }}
+                />
               </article>
             )
           })}

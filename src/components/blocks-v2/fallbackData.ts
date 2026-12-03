@@ -35,7 +35,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
             "Our Business Solutions are Used in a Wide Range of Industries in Southeast Asia",
           title_id:
             "Solusi Bisnis Kami Digunakan di Berbagai Industri di Asia Tenggara",
-          background_image: "/img/placeholder.jpg",
+          background_image: "/images/our-business-v2/overview-hero.jpg",
           alt_en: "Chandra Asri Group industrial operations",
           alt_id: "Operasional industri Chandra Asri Group",
         },
@@ -71,7 +71,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
               nav_label_id: "Energi & Kimia",
               badge_label_en: "Chandra Asri Energy & Chemicals",
               badge_label_id: "Chandra Asri Energi & Kimia",
-              banner_image: "/img/placeholder.jpg",
+              banner_image: "/images/our-business-v2/pillar-energy-chemicals.jpg",
               cta_label_en: "View Detail",
               cta_label_id: "Lihat Detail",
               cta_url: "/our-business-v2/energy-and-chemicals",
@@ -86,7 +86,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
               nav_label_id: "Infrastruktur Terintegrasi",
               badge_label_en: "Chandra Asri Integrated Infrastructure",
               badge_label_id: "Chandra Asri Infrastruktur Terintegrasi",
-              banner_image: "/img/placeholder.jpg",
+              banner_image: "/images/our-business-v2/pillar-infrastructure.jpg",
               cta_label_en: "View Detail",
               cta_label_id: "Lihat Detail",
               cta_url: "/our-business-v2/infrastructure",
@@ -101,7 +101,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
               nav_label_id: "Solusi Mobilitas",
               badge_label_en: "Chandra Asri Mobility Solutions",
               badge_label_id: "Chandra Asri Solusi Mobilitas",
-              banner_image: "/img/placeholder.jpg",
+              banner_image: "/images/our-business-v2/pillar-mobility.jpg",
               cta_label_en: "View Detail",
               cta_label_id: "Lihat Detail",
               cta_url: "/our-business-v2/mobility-solutions",
@@ -126,7 +126,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
               nav_label_id: "Layanan Bersama",
               badge_label_en: "Chandra Asri Shared Service",
               badge_label_id: "Chandra Asri Layanan Bersama",
-              banner_image: "/img/placeholder.jpg",
+              banner_image: "/images/our-business-v2/pillar-shared-service.jpg",
               cta_label_en: "View Detail",
               cta_label_id: "Lihat Detail",
               cta_url: "/our-business-v2/shared-service",
@@ -152,7 +152,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
           cta_label_en: "Contact Us",
           cta_label_id: "Hubungi Kami",
           cta_url: "/contact-us",
-          background_image: "/img/placeholder.jpg",
+          background_image: "/images/our-business-v2/cta-bg.jpg",
         },
       },
     ],
@@ -173,7 +173,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
           title_en: "Energy & Chemicals Solutions with Top Quality Processing",
           title_id:
             "Solusi Energi & Kimia dengan Pemrosesan Berkualitas Tinggi",
-          background_image: "/img/placeholder.jpg",
+          background_image: "/images/our-business-v2/ec-hero.jpg",
         },
       },
       {
@@ -231,7 +231,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                     title_id: "Solusi Energi Aster",
                     items: [
                       {
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/aster-energy-solar.jpg",
                         image_position: "left",
                         description_en:
                           "Aster Energy is transforming the energy landscape in Singapore and the region through solar innovation and sustainable solutions to empower communities and accelerate the energy transition in support of Singapore’s sustainability 2030 goals.<br/><br/>Our solar solutions are used across our manufacturing sites and are designed to meet the unique energy demands of the manufacturing sector, enabling more efficient operations for a cleaner, low-carbon future.",
@@ -255,7 +255,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                     cta_label_en: "Contact Us",
                     cta_label_id: "Hubungi Kami",
                     cta_url: "/contact-us",
-                    background_image: "/img/placeholder.jpg",
+                    background_image: "/images/our-business-v2/cta-bg.jpg",
                   },
                 },
               ],
@@ -292,7 +292,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Building block chemicals for downstream products.",
                         subtitle_id:
                           "Bahan kimia dasar untuk produk hilir.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/prod-olefins.jpg",
                         cta_label_en: "View Details",
                         cta_label_id: "Lihat Detail",
                         cta_url: "/our-business/chemical-solutions",
@@ -303,7 +303,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Broad range of Polyethylene and Polypropylene.",
                         subtitle_id:
                           "Beragam produk Polietilena dan Polipropilena.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/prod-polyolefins.jpg",
                         cta_label_en: "View Details",
                         cta_label_id: "Lihat Detail",
                         cta_url: "/our-business/chemical-solutions",
@@ -314,7 +314,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Materials for downstream polymer production.",
                         subtitle_id:
                           "Material untuk produksi polimer hilir.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/prod-styrene.jpg",
                         cta_label_en: "View Details",
                         cta_label_id: "Lihat Detail",
                         cta_url: "/our-business/chemical-solutions",
@@ -325,7 +325,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Commercially viable raw material for synthetic rubber.",
                         subtitle_id:
                           "Bahan baku utama untuk karet sintetis.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/prod-butadiene.jpg",
                         cta_label_en: "View Details",
                         cta_label_id: "Lihat Detail",
                         cta_url: "/our-business/chemical-solutions",
@@ -336,7 +336,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Octane enhancer in gasoline blending.",
                         subtitle_id:
                           "Peningkat oktan pada pencampuran bensin.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/prod-mtbe.jpg",
                         cta_label_en: "View Details",
                         cta_label_id: "Lihat Detail",
                         cta_url: "/our-business/chemical-solutions",
@@ -347,7 +347,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Produces hydrogen, sodium hypochlorite, and caustic soda.",
                         subtitle_id:
                           "Memproduksi hidrogen, natrium hipoklorit, dan soda kaustik.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/prod-chlor-alkali.jpg",
                         cta_label_en: "View Details",
                         cta_label_id: "Lihat Detail",
                         cta_url: "/our-business/chemical-solutions",
@@ -358,7 +358,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Chlorine-based chemical used to produce PVC.",
                         subtitle_id:
                           "Bahan kimia berbasis klorin untuk produksi PVC.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/prod-edc.jpg",
                         cta_label_en: "View Details",
                         cta_label_id: "Lihat Detail",
                         cta_url: "/our-business/chemical-solutions",
@@ -369,7 +369,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Sustainable film solutions engineered for high-performance packaging.",
                         subtitle_id:
                           "Solusi film berkelanjutan untuk kemasan berkinerja tinggi.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/prod-packaging.jpg",
                         cta_label_en: "View Details",
                         cta_label_id: "Lihat Detail",
                         cta_url: "/our-business/chemical-solutions",
@@ -435,7 +435,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Indonesia’s sole naphtha cracker utilizing Lummus technology with world-scale Ethylene and Propylene capacity.",
                         description_id:
                           "Satu-satunya naphtha cracker di Indonesia dengan teknologi Lummus.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/fac-olefins.jpg",
                       },
                       {
                         title: "Polyethylene Plant",
@@ -443,7 +443,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "High-capacity LLDPE and HDPE trains supporting flexible and rigid packaging applications.",
                         description_id:
                           "Pabrik LLDPE dan HDPE berkapasitas tinggi untuk aplikasi kemasan.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/fac-pe.jpg",
                       },
                       {
                         title: "Polypropylene Plant",
@@ -451,7 +451,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Three production lines delivering homopolymer, random copolymer, and impact copolymer grades.",
                         description_id:
                           "Tiga lini produksi yang menghasilkan berbagai grade polipropilena.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/fac-pp.jpg",
                       },
                       {
                         title: "Styrene Monomer Plant",
@@ -459,7 +459,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Sole domestic producer of Styrene Monomer serving Indonesian manufacturing industries.",
                         description_id:
                           "Produsen tunggal Styrene Monomer di Indonesia.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/fac-sm.jpg",
                       },
                       {
                         title: "Butadiene Plant",
@@ -467,7 +467,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Extractive distillation plant producing high-purity Butadiene and Raffinate-1.",
                         description_id:
                           "Pabrik distilasi ekstraktif penghasil Butadiene dan Raffinate-1.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/fac-butadiene.jpg",
                       },
                       {
                         title: "Supporting Facilities",
@@ -475,7 +475,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "On-site jetty, tank farm, power generation, water treatment, and firefighting infrastructure.",
                         description_id:
                           "Dermaga, tank farm, pembangkit listrik, dan pengolahan air terintegrasi.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/fac-supporting.jpg",
                       },
                       {
                         title: "MTBE & B1 Plants",
@@ -483,7 +483,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Producing high-purity MTBE and Butene-1 supporting domestic fuel and polymer needs.",
                         description_id:
                           "Memproduksi MTBE dan Butene-1 untuk kebutuhan bahan bakar dan polimer.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/fac-mtbe.jpg",
                       },
                       {
                         title: "Aster Jurong Island",
@@ -491,7 +491,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                           "Downstream chemical complex producing EO, MEG, Polyols, Propylene Oxide, and Ethoxylates.",
                         description_id:
                           "Kompleks kimia hilir di Pulau Jurong penghasil EO, MEG, dan Polyols.",
-                        image: "/img/placeholder.jpg",
+                        image: "/images/our-business-v2/fac-jurong.jpg",
                       },
                     ],
                   },
@@ -521,7 +521,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
                     cta_label_en: "Contact Us",
                     cta_label_id: "Hubungi Kami",
                     cta_url: "/contact-us",
-                    background_image: "/img/placeholder.jpg",
+                    background_image: "/images/our-business-v2/cta-bg.jpg",
                   },
                 },
               ],
@@ -548,7 +548,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
             "Infrastructure Solutions for Efficient Industrial Growth",
           title_id:
             "Solusi Infrastruktur untuk Pertumbuhan Industri yang Efisien",
-          background_image: "/img/placeholder.jpg",
+          background_image: "/images/our-business-v2/infra-hero.jpg",
         },
       },
       {
@@ -576,7 +576,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
             {
               title_en: "Power",
               title_id: "Daya (Power)",
-              image: "/img/placeholder.jpg",
+              image: "/images/our-business-v2/infra-power.jpg",
               image_position: "left",
               cta_label_en: "View Detail",
               cta_label_id: "Lihat Detail",
@@ -589,7 +589,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
             {
               title_en: "Water",
               title_id: "Air (Water)",
-              image: "/img/placeholder.jpg",
+              image: "/images/our-business-v2/infra-water.jpg",
               image_position: "right",
               cta_label_en: "View Detail",
               cta_label_id: "Lihat Detail",
@@ -602,7 +602,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
             {
               title_en: "Ports & Storage",
               title_id: "Pelabuhan & Penyimpanan",
-              image: "/img/placeholder.jpg",
+              image: "/images/our-business-v2/infra-ports.jpg",
               image_position: "left",
               cta_label_en: "View Detail",
               cta_label_id: "Lihat Detail",
@@ -615,7 +615,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
             {
               title_en: "Logistics",
               title_id: "Logistik",
-              image: "/img/placeholder.jpg",
+              image: "/images/our-business-v2/infra-logistics.jpg",
               image_position: "right",
               cta_label_en: "View Detail",
               cta_label_id: "Lihat Detail",
@@ -642,7 +642,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
           cta_label_en: "Visit Us",
           cta_label_id: "Kunjungi Kami",
           cta_url: "https://chandradayainvestasi.com",
-          background_image: "/img/placeholder.jpg",
+          background_image: "/images/our-business-v2/cta-bg.jpg",
         },
       },
     ],
@@ -664,7 +664,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
             "Driving Connectivity through Effective Mobility Solutions",
           title_id:
             "Mendorong Konektivitas melalui Solusi Mobilitas yang Efektif",
-          background_image: "/img/placeholder.jpg",
+          background_image: "/images/our-business-v2/mobility-hero.jpg",
         },
       },
       {
@@ -696,7 +696,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
           cta_label_en: "Contact Us",
           cta_label_id: "Hubungi Kami",
           cta_url: "/contact-us",
-          background_image: "/img/placeholder.jpg",
+          background_image: "/images/our-business-v2/cta-bg.jpg",
         },
       },
     ],
@@ -718,7 +718,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
             "Driving Innovation, Enabling Growth, Supporting the Future",
           title_id:
             "Mendorong Inovasi, Memungkinkan Pertumbuhan, Mendukung Masa Depan",
-          background_image: "/img/placeholder.jpg",
+          background_image: "/images/our-business-v2/ss-hero.jpg",
         },
       },
       {
@@ -753,7 +753,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
           cta_label_en: "Visit Us",
           cta_label_id: "Kunjungi Kami",
           cta_url: "/contact-us",
-          background_image: "/img/placeholder.jpg",
+          background_image: "/images/our-business-v2/cta-bg.jpg",
         },
       },
     ],
