@@ -763,8 +763,19 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
 export async function getComponentPageData(slug: OurBusinessV2Slug) {
   const fallback = FALLBACK_PAGES[slug]
   try {
-    const res = await getPage(slug)
-    const cmsBlocks = res?.meta?.page_blocks?.blocks
+    const res = await getPage(slug, { cache: "no-store" })
+    const rawBlocks = res?.meta?.page_blocks?.blocks
+    const cmsBlocks =
+      typeof rawBlocks === "string"
+        ? (() => {
+            try {
+              return JSON.parse(rawBlocks)
+            } catch {
+              return null
+            }
+          })()
+        : rawBlocks
+
     return {
       cmsPage: res || null,
       blocks:

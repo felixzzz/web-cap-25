@@ -11,7 +11,8 @@ import {
 import { Locale } from "@/components/blocks-v2/types"
 import { getLocalizedContent, getLocalizedDescription } from "@/lib/utils"
 
-export const revalidate = 60
+export const dynamic = "force-dynamic"
+export const revalidate = 0
 
 const CATEGORY_SLUG_MAP: Record<string, OurBusinessV2Slug> = {
   "energy-and-chemicals": "our-business-v2-energy-and-chemicals",
