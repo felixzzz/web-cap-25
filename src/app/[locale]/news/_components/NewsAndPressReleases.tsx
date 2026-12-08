@@ -10,12 +10,14 @@ import PressReleasesContent from "./PressReleasesContent"
 import NewsContent from "./NewsContent"
 
 export default function NewsAndPressReleases({
+  initialTab = "news",
   data,
   dataDocuments,
   categories,
   blogCategories = [],
   blogs,
 }: {
+  initialTab?: string
   data: PaginationHandlerResponse<Post[]>
   dataDocuments: PaginationHandlerResponse<MetaDocumentItem[]>
   categories: PostCategory[]
@@ -24,10 +26,10 @@ export default function NewsAndPressReleases({
 }) {
   const locale = useLocale()
   const router = useRouter()
-  const [tab, setTab] = useState("news")
+  const searchParams = useSearchParams()
+  const [tab, setTab] = useState(searchParams.get("tab") || initialTab || "news")
   const t = useTranslations("global")
   const [posts, setPosts] = useState<Post[]>(data?.data)
-  const searchParams = useSearchParams()
   const category = searchParams.get("categories[]")
   const [page, setPage] = useState(1)
 

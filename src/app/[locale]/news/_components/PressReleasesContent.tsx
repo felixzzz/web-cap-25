@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/pagination"
 import { useQueryPressReleases } from "@/lib/hooks"
 import { keepPreviousData } from "@tanstack/react-query"
-import { useRouter, useSearchParams } from "next/navigation"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { ChangeEvent, useEffect, useState } from "react"
 import useDebounce from "@/hooks/useDebounce"
 import DownloadItem, {
@@ -30,10 +30,22 @@ export default function PressReleasesContent({
   data: PaginationHandlerResponse<MetaDocumentItem[]>
 }) {
   const router = useRouter()
+  const pathname = usePathname()
   const [search, setSearch] = useState<string | undefined>()
   const [page, setPage] = useState(1)
   const searchParams = useSearchParams()
   const debounceSearch = useDebounce(search, 500)
+
+  const buildPageHref = (targetPage: number) => {
+    const newParams = new URLSearchParams(searchParams.toString())
+    if (targetPage <= 1) {
+      newParams.delete("page")
+    } else {
+      newParams.set("page", targetPage.toString())
+    }
+    const qs = newParams.toString()
+    return qs ? `${pathname}?${qs}` : pathname
+  }
 
   const handleOnChange = (e: ChangeEvent<HTMLInputElement>) => {
     e.preventDefault()
@@ -53,17 +65,6 @@ export default function PressReleasesContent({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounceSearch])
 
-  // useEffect(() => {
-  //   refetch()
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [page, debounceSearch])
-
-  // useEffect(() => {
-  //   if (searchParams.get("page")) {
-  //     setPage(Number(searchParams.get("page")))
-  //   }
-  // }, [page, searchParams])
-
   useEffect(() => {
     if (searchParams.get("search")) {
       setSearch(searchParams.get("search")!)
@@ -82,6 +83,7 @@ export default function PressReleasesContent({
         />
         <Input
           type="text"
+          aria-label="Search press releases"
           placeholder="Search"
           className="pl-10"
           value={search}
@@ -89,18 +91,6 @@ export default function PressReleasesContent({
         />
       </div>
       <div className="mt-4 flex flex-col">
-        {/* {(isLoading || isFetching) && (
-          <>
-            <DownloadItemSkeleton />
-          </>
-        )} */}
-        {/* {!isLoading && !isFetching && data?.data?.length === 0 ? (
-          <BlankSpaceContent className="text-center" />
-        ) : (
-          data?.data?.map((item) => (
-            <DownloadItem isHaveCheckbox key={item.id} {...item} />
-          ))
-        )} */}
         {data?.data?.map((item) => (
           <DownloadItemPressRelease key={item.id} {...item} />
         ))}
@@ -125,17 +115,28 @@ export default function PressReleasesContent({
                   {isPrevious && (
                     <PaginationPrevious
                       isDisabled={data.current_page === 1}
-                      onClick={() =>
-                        data.current_page > 1 &&
-                        handlePageChange(data.current_page - 1)
+                      href={
+                        data.current_page > 1
+                          ? buildPageHref(data.current_page - 1)
+                          : undefined
                       }
+                      onClick={(e) => {
+                        e.preventDefault()
+                        if (data.current_page > 1) {
+                          handlePageChange(data.current_page - 1)
+                        }
+                      }}
                     />
                   )}
                   {isEllipsis && <PaginationEllipsis />}
                   {isNumber && (
                     <PaginationLink
                       isActive={item.active}
-                      onClick={() => handlePageChange(pageNum)}
+                      href={buildPageHref(pageNum)}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        handlePageChange(pageNum)
+                      }}
                     >
                       {item.label}
                     </PaginationLink>
@@ -143,10 +144,17 @@ export default function PressReleasesContent({
                   {isNext && (
                     <PaginationNext
                       isDisabled={data.current_page === data.last_page}
-                      onClick={() =>
-                        data.current_page < data.last_page &&
-                        handlePageChange(data.current_page + 1)
+                      href={
+                        data.current_page < data.last_page
+                          ? buildPageHref(data.current_page + 1)
+                          : undefined
                       }
+                      onClick={(e) => {
+                        e.preventDefault()
+                        if (data.current_page < data.last_page) {
+                          handlePageChange(data.current_page + 1)
+                        }
+                      }}
                     />
                   )}
                 </PaginationItem>
