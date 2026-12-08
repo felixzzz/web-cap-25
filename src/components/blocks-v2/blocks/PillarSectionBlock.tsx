@@ -46,9 +46,12 @@ export const PillarSectionBlock: React.FC<PillarSectionBlockProps> = ({
         )}
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Sticky left vertical indicator */}
-          <aside className="hidden lg:col-span-3 lg:block">
-            <nav className="sticky top-28 space-y-1">
+          {/* Mobile horizontal category navigation */}
+          <div className="lg:hidden">
+            <nav
+              aria-label={sectionTitle || "Business Pillars Navigation"}
+              className="flex w-full overflow-x-auto border-b border-slate-200"
+            >
               {data.items.map((item) => {
                 const label = pickText(
                   locale,
@@ -62,17 +65,44 @@ export const PillarSectionBlock: React.FC<PillarSectionBlockProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => handleSelect(item.id)}
-                    className={`group flex w-full items-center gap-4 py-3 text-left transition-colors ${
+                    className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-sm transition-colors ${
                       isActive
-                        ? "text-[#0070B8] font-semibold"
-                        : "text-slate-500 hover:text-slate-800 font-medium"
+                        ? "border-[#0070B8] font-semibold text-[#0070B8]"
+                        : "border-transparent font-medium text-slate-500 hover:text-slate-800"
                     }`}
                   >
-                    <span
-                      className={`h-14 w-1 rounded-full transition-colors ${
-                        isActive ? "bg-[#0070B8]" : "bg-slate-200"
-                      }`}
-                    />
+                    {label}
+                  </button>
+                )
+              })}
+            </nav>
+          </div>
+
+          {/* Sticky left vertical indicator (Desktop) */}
+          <aside className="hidden lg:col-span-3 lg:block">
+            <nav
+              aria-label={sectionTitle || "Business Pillars Navigation"}
+              className="sticky top-28 flex flex-col border-l border-slate-200"
+            >
+              {data.items.map((item) => {
+                const label = pickText(
+                  locale,
+                  item.nav_label_en,
+                  item.nav_label_id
+                )
+                const isActive = activeId === item.id
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelect(item.id)}
+                    className={`-ml-[1px] flex w-full items-center border-l-2 px-5 py-3.5 text-left transition-colors ${
+                      isActive
+                        ? "border-[#0070B8] font-semibold text-[#0070B8]"
+                        : "border-transparent font-medium text-slate-500 hover:border-[#0070B8] hover:text-[#0070B8]"
+                    }`}
+                  >
                     <span className="text-base leading-snug">{label}</span>
                   </button>
                 )

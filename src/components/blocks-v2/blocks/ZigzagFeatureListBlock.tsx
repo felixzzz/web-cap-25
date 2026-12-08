@@ -60,7 +60,7 @@ export const ZigzagFeatureListBlock: React.FC<ZigzagFeatureListBlockProps> = ({
                     isImageRight ? "md:order-2" : "md:order-1"
                   }`}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100 shadow-sm">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-slate-100 shadow-sm">
                     <Image
                       src={imgSrc}
                       alt={title || sectionTitle || "Feature"}
