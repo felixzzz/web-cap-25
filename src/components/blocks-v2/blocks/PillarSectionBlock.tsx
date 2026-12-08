@@ -1,9 +1,16 @@
 "use client"
 
 import React, { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { Locale, PillarSectionData } from "../types"
-import { pickText, resolveBlockImage, resolveLocaleHref } from "../utils"
+import {
+  formatDescriptiveCtaLabel,
+  isExternalHref,
+  pickText,
+  resolveBlockImage,
+  resolveLocaleHref,
+} from "../utils"
 
 interface PillarSectionBlockProps {
   data: PillarSectionData
@@ -76,15 +83,20 @@ export const PillarSectionBlock: React.FC<PillarSectionBlockProps> = ({
           {/* Right pillar cards */}
           <div className="space-y-8 lg:col-span-9">
             {data.items.map((item) => {
+              const navLabel = pickText(
+                locale,
+                item.nav_label_en,
+                item.nav_label_id
+              )
               const badge = pickText(
                 locale,
                 item.badge_label_en || item.nav_label_en,
                 item.badge_label_id || item.nav_label_id
               )
-              const ctaLabel = pickText(
+              const ctaLabel = formatDescriptiveCtaLabel(
                 locale,
-                item.cta_label_en,
-                item.cta_label_id
+                pickText(locale, item.cta_label_en, item.cta_label_id),
+                navLabel || badge
               )
               const description = pickText(
                 locale,
@@ -92,6 +104,7 @@ export const PillarSectionBlock: React.FC<PillarSectionBlockProps> = ({
                 item.description_id
               )
               const href = resolveLocaleHref(locale, item.cta_url)
+              const isExternal = href ? isExternalHref(href) : false
               const imgSrc = resolveBlockImage(item.banner_image)
 
               return (
@@ -102,24 +115,31 @@ export const PillarSectionBlock: React.FC<PillarSectionBlockProps> = ({
                   className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-shadow hover:shadow-md"
                 >
                   <div className="relative h-28 w-full overflow-hidden bg-slate-800 sm:h-32">
-                    <img
+                    <Image
                       src={imgSrc}
                       alt={badge}
-                      className="h-full w-full object-cover"
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1024px) 100vw, 75vw"
+                      className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 via-slate-900/35 to-slate-950/50" />
 
                     <div className="absolute inset-0 flex items-center justify-between gap-4 px-5 sm:px-7">
-                      <span className="inline-flex items-center rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold text-slate-800 shadow-sm sm:text-sm">
+                      <h3 className="inline-flex items-center rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold text-slate-800 shadow-sm sm:text-sm">
                         {badge}
-                      </span>
+                      </h3>
 
-                      <Link
-                        href={href}
-                        className="inline-flex items-center rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#0070B8] shadow-sm transition hover:bg-[#0070B8] hover:text-white sm:text-sm"
-                      >
-                        {ctaLabel}
-                      </Link>
+                      {href && (
+                        <Link
+                          href={href}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noopener noreferrer" : undefined}
+                          className="inline-flex items-center rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#0070B8] shadow-sm transition hover:bg-[#0070B8] hover:text-white sm:text-sm"
+                        >
+                          {ctaLabel}
+                        </Link>
+                      )}
                     </div>
                   </div>
 

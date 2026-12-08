@@ -41,6 +41,7 @@ const nextConfig = {
     IMAGE_URL: process.env.IMAGE_URL || "",
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

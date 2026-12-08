@@ -22,6 +22,17 @@ export function getAlternates(locale: string, path: string): Metadata["alternate
   }
 }
 
+const BRAND_SUFFIX_REGEX = /\s*\|\s*Chandra Asri(\s+Group)?$/i
+
+export function normalizeBrandTitle(rawTitle: string): Metadata["title"] {
+  const cleaned = stripHtml(rawTitle).trim()
+  if (!cleaned) return undefined
+  if (BRAND_SUFFIX_REGEX.test(cleaned)) {
+    return { absolute: cleaned }
+  }
+  return cleaned
+}
+
 export function getSeoTitle(
   locale: string,
   data?: any,
@@ -34,18 +45,18 @@ export function getSeoTitle(
 
   if (metaTitle && metaTitle.trim() !== "") {
     return {
-      absolute: stripHtml(metaTitle),
+      absolute: stripHtml(metaTitle).trim(),
     };
   }
 
   if (fallbackTitle) {
-    return stripHtml(fallbackTitle);
+    return normalizeBrandTitle(fallbackTitle);
   }
 
   const resolvedFallback = locale === "id"
     ? (data?.meta?.banner?.title_id || data?.title || data?.name)
     : (data?.meta?.banner?.title_en || data?.title || data?.name);
 
-  return resolvedFallback ? stripHtml(resolvedFallback) : undefined;
+  return resolvedFallback ? normalizeBrandTitle(resolvedFallback) : undefined;
 }
 

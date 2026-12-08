@@ -1,8 +1,14 @@
 import React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Locale, ProductGridData } from "../types"
-import { pickText, resolveBlockImage, resolveLocaleHref } from "../utils"
+import {
+  isExternalHref,
+  pickText,
+  resolveBlockImage,
+  resolveLocaleHref,
+} from "../utils"
 
 interface ProductGridBlockProps {
   data: ProductGridData
@@ -37,18 +43,18 @@ export const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
               item.cta_label_id
             )
             const href = resolveLocaleHref(locale, item.cta_url)
+            const isExternal = href ? isExternalHref(href) : false
             const imgSrc = resolveBlockImage(item.image)
 
-            return (
-              <Link
-                key={idx}
-                href={href}
-                className="group relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-2xl bg-slate-900 p-5 text-white shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <img
+            const cardContent = (
+              <>
+                <Image
                   src={imgSrc}
                   alt={item.title}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/10" />
 
@@ -57,12 +63,33 @@ export const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
                   <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-200">
                     {subtitle}
                   </p>
-                  <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white">
-                    <span>{ctaLabel}</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                  </div>
+                  {href && ctaLabel && (
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-white">
+                      <span>{ctaLabel}</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  )}
                 </div>
+              </>
+            )
+
+            const cardClass =
+              "group relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-2xl bg-slate-900 p-5 text-white shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-lg"
+
+            return href ? (
+              <Link
+                key={idx}
+                href={href}
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
+                className={cardClass}
+              >
+                {cardContent}
               </Link>
+            ) : (
+              <div key={idx} className={cardClass}>
+                {cardContent}
+              </div>
             )
           })}
         </div>

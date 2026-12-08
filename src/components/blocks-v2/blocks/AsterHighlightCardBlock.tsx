@@ -1,7 +1,8 @@
 import React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { AsterHighlightCardData, Locale } from "../types"
-import { pickText, resolveLocaleHref } from "../utils"
+import { isExternalHref, pickText, resolveLocaleHref } from "../utils"
 
 interface AsterHighlightCardBlockProps {
   data: AsterHighlightCardData
@@ -19,7 +20,7 @@ export const AsterHighlightCardBlock: React.FC<
   )
   const ctaLabel = pickText(locale, data.cta_label_en, data.cta_label_id)
   const href = resolveLocaleHref(locale, data.cta_url)
-  const isExternal = href.startsWith("http://") || href.startsWith("https://")
+  const isExternal = href ? isExternalHref(href) : false
 
   return (
     <section className="py-10 md:py-14">
@@ -39,22 +40,27 @@ export const AsterHighlightCardBlock: React.FC<
                   dangerouslySetInnerHTML={{ __html: description }}
                 />
 
-                <div className="mt-7">
-                  <Link
-                    href={href}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="inline-flex items-center rounded-full border border-white/70 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-white hover:text-[#071D3B]"
-                  >
-                    {ctaLabel}
-                  </Link>
-                </div>
+                {href && ctaLabel && (
+                  <div className="mt-7">
+                    <Link
+                      href={href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="inline-flex items-center rounded-full border border-white/70 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-white hover:text-[#071D3B]"
+                    >
+                      {ctaLabel}
+                    </Link>
+                  </div>
+                )}
               </div>
 
               <div className="mt-10">
-                <img
+                <Image
                   src="/images/our-business-v2/logos/logo-aster-white.png"
                   alt="Aster"
+                  width={160}
+                  height={44}
+                  loading="lazy"
                   className="h-11 w-auto object-contain"
                 />
               </div>

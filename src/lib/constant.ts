@@ -1,5 +1,6 @@
-export const SITE_URL =
-  process.env.SITE_URL ?? "https://chandra-asri.com"
+const rawSiteUrl = (process.env.SITE_URL || "").trim().replace(/\/+$/, "")
+
+export const SITE_URL = rawSiteUrl || "https://chandra-asri.com"
 
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL ?? process.env.API_URL ?? "http://localhost:8000"

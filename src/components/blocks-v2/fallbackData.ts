@@ -18,7 +18,7 @@ export interface FallbackPageEntry {
 
 export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
   "our-business-v2": {
-    title_en: "Our Business Solutions | Chandra Asri Group",
+    title_en: "Our Business Solutions | Chandra Asri",
     title_id: "Solusi Bisnis Kami | Chandra Asri Group",
     description_en:
       "Explore Chandra Asri Group business solutions across Energy & Chemicals, Integrated Infrastructure, Mobility Solutions, and Shared Services.",
@@ -72,9 +72,9 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
               badge_label_en: "Chandra Asri Energy & Chemicals",
               badge_label_id: "Chandra Asri Energi & Kimia",
               banner_image: "/images/our-business-v2/pillar-energy-chemicals.jpg",
-              cta_label_en: "View Detail",
-              cta_label_id: "Lihat Detail",
-              cta_url: "/our-business-v2/energy-and-chemicals",
+              cta_label_en: "View Energy & Chemicals detail",
+              cta_label_id: "Lihat detail Energi & Kimia",
+              cta_url: "/our-business/energy-and-chemicals",
               description_en:
                 '<strong>Energy & Chemicals</strong> is anchored by integrated operations in Indonesia and Singapore. These include a 0.9 million metric ton naphtha cracker in Cilegon, a refinery with a capacity of more than 300,000 barrels per day and a 1.1 million metric ton naphtha cracker on Bukom Island, and 2.5 million metric tons of downstream chemical assets on Jurong Island. The Group is also expanding its chemicals portfolio through Chandra Asri Alkali ("CAA"), which is developing a world scale Chlor-alkali and ethylene dichloride complex in Cilegon.',
               description_id:
@@ -87,9 +87,9 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
               badge_label_en: "Chandra Asri Integrated Infrastructure",
               badge_label_id: "Chandra Asri Infrastruktur Terintegrasi",
               banner_image: "/images/our-business-v2/pillar-infrastructure.jpg",
-              cta_label_en: "View Detail",
-              cta_label_id: "Lihat Detail",
-              cta_url: "/our-business-v2/infrastructure",
+              cta_label_en: "View Integrated Infrastructure detail",
+              cta_label_id: "Lihat detail Infrastruktur Terintegrasi",
+              cta_url: "/our-business/infrastructure",
               description_en:
                 '<strong>Integrated Infrastructure</strong> comprises four core areas: Energy, Water, Port & Storage, and Logistics, providing essential services that support industrial activity and regional connectivity. These businesses are held under Chandra Daya Investasi ("CDI"), the Group’s listed infrastructure holding company.',
               description_id:
@@ -102,9 +102,9 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
               badge_label_en: "Chandra Asri Mobility Solutions",
               badge_label_id: "Chandra Asri Solusi Mobilitas",
               banner_image: "/images/our-business-v2/pillar-mobility.jpg",
-              cta_label_en: "View Detail",
-              cta_label_id: "Lihat Detail",
-              cta_url: "/our-business-v2/mobility-solutions",
+              cta_label_en: "View Mobility Solutions detail",
+              cta_label_id: "Lihat detail Solusi Mobilitas",
+              cta_url: "/our-business/mobility-solutions",
               description_en:
                 "<strong>Mobility Solutions</strong> connects the Group with consumers across the transportation value chain, encompassing Singapore’s Esso retail fuel network, aviation fuels and infrastructure, and automotive mobility, including the proposed acquisition of Cycle & Carriage’s businesses in Singapore and Malaysia.",
               description_id:
@@ -127,9 +127,9 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
               badge_label_en: "Chandra Asri Shared Service",
               badge_label_id: "Chandra Asri Layanan Bersama",
               banner_image: "/images/our-business-v2/pillar-shared-service.jpg",
-              cta_label_en: "View Detail",
-              cta_label_id: "Lihat Detail",
-              cta_url: "/our-business-v2/shared-service",
+              cta_label_en: "View Shared Service detail",
+              cta_label_id: "Lihat detail Layanan Bersama",
+              cta_url: "/our-business/shared-service",
               description_en:
                 "<strong>Shared Services</strong> from PT Chandra Asri Sentral Solusi (CASS) is PT Chandra Asri Pacific Tbk (Chandra Asri Group) expanded and diversified business portfolio. Established formerly known as PT Chandra Asri Konsultasi (CAK), and began its first operations in 2025 as the Shared Service Center (SSC) for Aster Chemicals and Energy Pte. Ltd.<br/><br/>CASS continues its expansion by managing administrative operations for Chandra Asri Group’s assets in Singapore, while preparing to broaden its service portfolio and support more entities across the Group.",
               description_id:
@@ -159,7 +159,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
   },
 
   "our-business-v2-energy-and-chemicals": {
-    title_en: "Energy & Chemicals Solutions | Chandra Asri Group",
+    title_en: "Energy & Chemicals Solutions | Chandra Asri",
     title_id: "Solusi Energi & Kimia | Chandra Asri Group",
     description_en:
       "A world-class integrated energy & chemicals complex across Indonesia and Singapore.",
@@ -534,7 +534,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
   },
 
   "our-business-v2-infrastructure": {
-    title_en: "Infrastructure Solutions | Chandra Asri Group",
+    title_en: "Infrastructure Solutions | Chandra Asri",
     title_id: "Solusi Infrastruktur | Chandra Asri Group",
     description_en:
       "Integrated infrastructure services across Power, Water, Ports & Storage, and Logistics through PT Chandra Daya Investasi Tbk (CDI).",
@@ -650,7 +650,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
   },
 
   "our-business-v2-mobility-solutions": {
-    title_en: "Mobility Solutions | Chandra Asri Group",
+    title_en: "Mobility Solutions | Chandra Asri",
     title_id: "Solusi Mobilitas | Chandra Asri Group",
     description_en:
       "Driving connectivity through effective mobility solutions across fuel retail, aviation fuels, and automotive mobility.",
@@ -704,7 +704,7 @@ export const FALLBACK_PAGES: Record<OurBusinessV2Slug, FallbackPageEntry> = {
   },
 
   "our-business-v2-shared-service": {
-    title_en: "Shared Service | Chandra Asri Group",
+    title_en: "Shared Service | Chandra Asri",
     title_id: "Layanan Bersama | Chandra Asri Group",
     description_en:
       "PT Chandra Asri Sentral Solusi (CASS) empowering Chandra Asri Group growth through integrated corporate back-office solutions.",

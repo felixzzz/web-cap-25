@@ -1,4 +1,5 @@
 import React from "react"
+import Image from "next/image"
 import { FacilitiesGridData, Locale } from "../types"
 import { pickText, resolveBlockImage } from "../utils"
 
@@ -33,11 +34,14 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
 
             return (
               <article key={idx} className="flex flex-col">
-                <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100">
-                  <img
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100">
+                  <Image
                     src={imgSrc}
                     alt={item.title}
-                    className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-300 hover:scale-105"
                   />
                 </div>
                 <h3 className="mt-4 text-base font-bold text-slate-900">

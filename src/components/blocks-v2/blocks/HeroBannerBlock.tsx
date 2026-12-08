@@ -1,4 +1,5 @@
 import React from "react"
+import Image from "next/image"
 import { HeroBannerData, Locale } from "../types"
 import { pickText, resolveBlockImage } from "../utils"
 
@@ -18,10 +19,14 @@ export const HeroBannerBlock: React.FC<HeroBannerBlockProps> = ({
 
   return (
     <section className="relative w-full min-h-[460px] md:min-h-[600px] lg:min-h-[680px] flex items-end overflow-hidden bg-slate-900">
-      <img
+      <Image
         src={bgImage}
         alt={alt}
-        className="absolute inset-0 h-full w-full object-cover"
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        className="object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-slate-950/15" />
 

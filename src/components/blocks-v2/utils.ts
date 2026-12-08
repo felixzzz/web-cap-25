@@ -1,4 +1,5 @@
-import { assetUrl } from "@/lib/utils"
+import { SITE_URL } from "@/lib/constant"
+import { absoluteUrl, assetUrl } from "@/lib/utils"
 import { Locale } from "./types"
 
 export function pickText(
@@ -38,14 +39,44 @@ export function resolveBlockImage(path?: string | null): string {
   return assetUrl(path) || FALLBACK_BLOCK_IMAGE
 }
 
-export function resolveLocaleHref(locale: Locale, href?: string | null): string {
-  if (!href) return "#"
-  if (href.startsWith("http://") || href.startsWith("https://")) {
-    return href
+export function resolveLocaleHref(
+  locale: Locale,
+  href?: string | null
+): string {
+  const trimmed = (href || "").trim()
+  if (!trimmed || trimmed === "#") return ""
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed
   }
-  const normalized = href.startsWith("/") ? href : `/${href}`
+  const normalized = trimmed.startsWith("/") ? trimmed : `/${trimmed}`
   if (normalized.startsWith(`/${locale}/`) || normalized === `/${locale}`) {
-    return normalized
+    return absoluteUrl(normalized)
   }
-  return `/${locale}${normalized}`
+  return absoluteUrl(`/${locale}${normalized}`)
+}
+
+export function isExternalHref(href: string): boolean {
+  return (
+    (href.startsWith("http://") || href.startsWith("https://")) &&
+    !href.startsWith(SITE_URL)
+  )
+}
+
+const GENERIC_CTA_REGEX = /^(view details?|lihat detail)$/i
+
+export function formatDescriptiveCtaLabel(
+  locale: Locale,
+  rawCtaLabel: string,
+  contextLabel: string
+): string {
+  const cleaned = rawCtaLabel.trim()
+  if (cleaned && !GENERIC_CTA_REGEX.test(cleaned)) {
+    return cleaned
+  }
+  if (!contextLabel) {
+    return locale === "id" ? "Lihat detail" : "View detail"
+  }
+  return locale === "id"
+    ? `Lihat detail ${contextLabel}`
+    : `View ${contextLabel} detail`
 }

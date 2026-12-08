@@ -20,6 +20,10 @@ import { GoogleTagManager } from "@next/third-parties/google"
 import { SITE_URL } from "@/lib/constant"
 import { Suspense } from "react"
 import StickyBannerWrapper from "@/components/global/StickyBannerWrapper"
+import {
+  buildCanonicalOrganization,
+  buildWebsiteSchema,
+} from "@/lib/schema"
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
@@ -54,33 +58,12 @@ export default async function LocaleLayout({
 
   const messages = await getMessages()
 
-  const jsonLd = {
+  const jsonLdGraph = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Chandra Asri",
-    alternateName: "Chandra Asri",
-    url: `${SITE_URL}/${locale}`,
-    logo: `${SITE_URL}/img/brand/logo-chandra-asri.png`,
-    sameAs: [
-      "https://www.facebook.com/ChandraAsriGroup/",
-      "https://www.instagram.com/chandraasri.id",
-      "https://www.linkedin.com/company/pt-chandra-asri",
-      "https://www.youtube.com/channel/UCoqBsqI8crt0OLCuD7f1UyQ",
-      "https://x.com/ChandraasriID",
-      "https://www.tiktok.com/@chandraasri.id",
+    "@graph": [
+      buildCanonicalOrganization(),
+      buildWebsiteSchema(),
     ],
-  }
-
-  const jsonLdWebsite = {
-    "@context": "https://schema.org/",
-    "@type": "WebSite",
-    name: "Chandra Asri",
-    url: `${SITE_URL}/${locale}`,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/${locale}{search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   }
 
   return (
@@ -101,11 +84,7 @@ export default async function LocaleLayout({
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebsite) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdGraph) }}
         />
         <noscript>
           <iframe

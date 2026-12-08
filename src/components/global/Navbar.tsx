@@ -37,15 +37,16 @@ import {
   X,
 } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
-import { useNavbarArticle, useNavbarOurBusiness } from "@/lib/hooks"
+import { useNavbarArticle } from "@/lib/hooks"
 import { Card, CardContent, CardImage } from "./card/Card"
 import { assetUrl, getLocalizedContent, absoluteUrl } from "@/lib/utils"
-import { Megamenu } from "./Megamenu"
+import { Megamenu, NavSubmenuLinks } from "./Megamenu"
 import { z } from "zod"
 
 const ChildrenSchema = z.object({
   href: z.string(),
   label: z.string(),
+  group: z.string().optional(),
 })
 
 const MenuItemSchema = z.object({
@@ -106,11 +107,27 @@ export default function Navbar({ isBackgroundWhite = false, children, disableLan
         children: [
           {
             href: "/our-business",
-            label: t("overview"),
+            label: tNavbar("our_business_overview"),
           },
           {
-            href: "/our-business/chemical-solutions",
-            label: tNavbar("our_business_chemical"),
+            href: "/our-business/energy-and-chemicals",
+            label: tNavbar("our_business_energy_and_chemicals"),
+            group: tNavbar("our_business_core_group"),
+          },
+          {
+            href: "/our-business/infrastructure",
+            label: tNavbar("our_business_integrated_infrastructure"),
+            group: tNavbar("our_business_core_group"),
+          },
+          {
+            href: "/our-business/mobility-solutions",
+            label: tNavbar("our_business_mobility_solutions"),
+            group: tNavbar("our_business_core_group"),
+          },
+          {
+            href: "/our-business/shared-service",
+            label: tNavbar("our_business_shared_service"),
+            group: tNavbar("our_business_wider_group"),
           },
         ],
       },
@@ -200,43 +217,12 @@ export default function Navbar({ isBackgroundWhite = false, children, disableLan
     [tNavbar]
   )
 
-  const {
-    data: ourBusinessNavbarData,
-    isLoading: isLoadingOurBusinessNavbarData,
-  } = useNavbarOurBusiness()
-
   const [backgroundWhite, setBackgroundWhite] = useState(false)
   const [keyword, setKeyword] = useState("")
   const [isOpenSearch, setIsOpenSearch] = useState(false)
   const [isOpenNavbarMobile, setIsOpenNavbarMobile] = useState(false)
 
-  const listMenu = useMemo(() => {
-    return initialListMenu.map((item) => {
-      if (item.href === "/our-business") {
-        if (!ourBusinessNavbarData) {
-          return item
-        }
-
-        return {
-          ...item,
-          children: [
-            ...(item.children || []),
-            ...ourBusinessNavbarData.data.map((business) => ({
-              href: `/our-business/${business.slug}`,
-              label: getLocalizedContent(
-                locale,
-                business.title_en,
-                business.title
-              ),
-            })),
-          ],
-        }
-      }
-
-      return item
-    })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialListMenu, ourBusinessNavbarData])
+  const listMenu = initialListMenu
 
   const switchLocale = (nextLocale: "id" | "en") => {
     router.replace(
@@ -575,40 +561,11 @@ function NavbarMobile({
               {`we're`}
               here to provide tailored solutions that make a real impact.
             </div> */}
-            <div className="mt-8 flex flex-col gap-6">
-              {/* <div className="text-[18px] font-bold text-white/50">
-                What We do
-              </div> */}
-
-              {childrenData?.children?.map((item, i) => (
-                <div key={i} className="font-bold text-white">
-                  <Link
-                    href={absoluteUrl(`/${locale}${item.href}`)}
-                    className="hover:underline"
-                  >
-                    {item.label}
-                  </Link>
-                </div>
-              ))}
-              {/* <div className="flex flex-col gap-4">
-                <div className="flex flex-row justify-between text-[18px] font-bold text-white">
-                  <div className="my-auto">Chemical Solutions</div>
-                  <ChevronDown className="rotate-180" color="white" size={20} />
-                </div>
-                <div className="text-md text-white">Petrochemical</div>
-                <div className="text-md text-white">Chemical</div>
-              </div> */}
-              {/* <div className="flex flex-col gap-4">
-                <div className="flex flex-row justify-between text-[18px] font-bold text-white/50">
-                  <div className="my-auto">Infrastructure Solutions</div>
-                  <ChevronDown color="white" size={20} />
-                </div>
-              </div> */}
-              {/* <div className="flex flex-row justify-between text-[18px] font-bold text-white/50">
-                <div className="my-auto">Trading Solutions</div>
-                <ChevronDown color="white" size={20} />
-              </div> */}
-            </div>
+            <NavSubmenuLinks
+              items={childrenData?.children}
+              locale={locale}
+              className="mt-8"
+            />
           </div>
         </div>
         <div className="container pb-24 pt-6">

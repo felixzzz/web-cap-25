@@ -1,5 +1,6 @@
 import createMiddleware from "next-intl/middleware"
-import { localePrefix, defaultLocale, locales, pathnames } from "./config"
+import { localePrefix, defaultLocale, locales } from "./config"
+import { SITE_URL } from "./lib/constant"
 import { NextRequest, NextResponse } from "next/server";
 
 export default async function middleware(request: NextRequest) {
@@ -41,6 +42,32 @@ export default async function middleware(request: NextRequest) {
     // Allow embedding in CMS iframe
     res.headers.set("Content-Security-Policy", "frame-ancestors 'self' http://localhost:8000 http://localhost:3000 https://*.chandra-asri.com;")
     return res
+  }
+
+  // 0. Redirect legacy /our-business-v2 URLs to final /our-business URLs (SEO 301)
+  const v2LocaleMatch = pathname.match(
+    /^\/(id|en)\/our-business-v2(?:\/(energy-and-chemicals|infrastructure|mobility-solutions|shared-service))?\/?$/i
+  )
+  if (v2LocaleMatch) {
+    const lang = v2LocaleMatch[1].toLowerCase()
+    const category = v2LocaleMatch[2]
+      ? `/${v2LocaleMatch[2].toLowerCase()}`
+      : ""
+    const url = request.nextUrl.clone()
+    url.pathname = `/${lang}/our-business${category}`
+    return NextResponse.redirect(url, { status: 301 })
+  }
+
+  const v2NoLocaleMatch = pathname.match(
+    /^\/our-business-v2(?:\/(energy-and-chemicals|infrastructure|mobility-solutions|shared-service))?\/?$/i
+  )
+  if (v2NoLocaleMatch) {
+    const category = v2NoLocaleMatch[1]
+      ? `/${v2NoLocaleMatch[1].toLowerCase()}`
+      : ""
+    const url = request.nextUrl.clone()
+    url.pathname = `/${defaultLocale}/our-business${category}`
+    return NextResponse.redirect(url, { status: 301 })
   }
 
   // 1. Redirect duplicated or misplaced language segment in /our-business/ (SEO 301)
@@ -90,6 +117,32 @@ export default async function middleware(request: NextRequest) {
     localeDetection: false,
   });
   const response = handleI18nRouting(request);
+
+  // Ensure hreflang Link headers always emit https:// (and canonical domain in production)
+  const linkHeader = response.headers.get("link")
+  if (linkHeader) {
+    const forwardedProto = request.headers.get("x-forwarded-proto")
+    const hasHttpsSiteUrl =
+      SITE_URL.startsWith("https://") &&
+      !SITE_URL.includes("localhost") &&
+      !SITE_URL.includes("127.0.0.1")
+    const normalizedLink = linkHeader.replace(
+      /<(https?:)\/\/([^/>]+)([^>]*)>/g,
+      (_, protocol, host, path) => {
+        if (
+          hasHttpsSiteUrl &&
+          (forwardedProto === "https" ||
+            (!host.startsWith("localhost") && !host.startsWith("127.0.0.1")) ||
+            process.env.NODE_ENV === "production")
+        ) {
+          return `<${SITE_URL}${path}>`
+        }
+        const targetProto = forwardedProto === "https" ? "https:" : protocol
+        return `<${targetProto}//${host}${path}>`
+      }
+    )
+    response.headers.set("link", normalizedLink)
+  }
 
   // Security headers defense-in-depth
   response.headers.set("X-Content-Type-Options", "nosniff")

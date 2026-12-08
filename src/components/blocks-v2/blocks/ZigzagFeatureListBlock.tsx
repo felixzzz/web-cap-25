@@ -1,7 +1,14 @@
 import React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { Locale, ZigzagFeatureListData } from "../types"
-import { pickText, resolveBlockImage, resolveLocaleHref } from "../utils"
+import {
+  formatDescriptiveCtaLabel,
+  isExternalHref,
+  pickText,
+  resolveBlockImage,
+  resolveLocaleHref,
+} from "../utils"
 
 interface ZigzagFeatureListBlockProps {
   data: ZigzagFeatureListData
@@ -31,11 +38,13 @@ export const ZigzagFeatureListBlock: React.FC<ZigzagFeatureListBlockProps> = ({
               item.description_en,
               item.description_id
             )
-            const ctaLabel = pickText(
+            const ctaLabel = formatDescriptiveCtaLabel(
               locale,
-              item.cta_label_en,
-              item.cta_label_id
+              pickText(locale, item.cta_label_en, item.cta_label_id),
+              title
             )
+            const href = resolveLocaleHref(locale, item.cta_url)
+            const isExternal = href ? isExternalHref(href) : false
             const imgSrc = resolveBlockImage(item.image)
             const isImageRight =
               item.image_position === "right" ||
@@ -51,11 +60,14 @@ export const ZigzagFeatureListBlock: React.FC<ZigzagFeatureListBlockProps> = ({
                     isImageRight ? "md:order-2" : "md:order-1"
                   }`}
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100 shadow-sm">
-                    <img
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100 shadow-sm">
+                    <Image
                       src={imgSrc}
                       alt={title || sectionTitle || "Feature"}
-                      className="h-full w-full object-cover"
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 42vw"
+                      className="object-cover"
                     />
                   </div>
                 </div>
@@ -74,10 +86,12 @@ export const ZigzagFeatureListBlock: React.FC<ZigzagFeatureListBlockProps> = ({
                     className="text-sm leading-relaxed text-slate-700 md:text-base md:leading-[1.7]"
                     dangerouslySetInnerHTML={{ __html: description }}
                   />
-                  {ctaLabel && item.cta_url && (
+                  {ctaLabel && href && (
                     <div className="mt-6">
                       <Link
-                        href={resolveLocaleHref(locale, item.cta_url)}
+                        href={href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
                         className="inline-flex items-center rounded-full bg-[#1C64B0] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#144E8C] sm:text-sm"
                       >
                         {ctaLabel}
