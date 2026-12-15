@@ -1,7 +1,10 @@
+"use client"
+
 import React from "react"
 import Image from "next/image"
+import { Swiper, SwiperSlide } from "swiper/react"
 import Anim from "@/components/global/Anim"
-import { FacilitiesGridData, Locale } from "../types"
+import { FacilitiesGridData, FacilityGridItem, Locale } from "../types"
 import { pickText, resolveBlockImage } from "../utils"
 
 interface FacilitiesGridBlockProps {
@@ -18,8 +21,41 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
 
   if (!title && items.length === 0) return null
 
+  const renderCard = (item: FacilityGridItem, idx: number) => {
+    const description = pickText(
+      locale,
+      item.description_en,
+      item.description_id
+    )
+    const imgSrc = resolveBlockImage(item.image)
+
+    return (
+      <article key={idx} className="group relative">
+        <div className="relative aspect-square overflow-hidden rounded-3xl">
+          <Image
+            src={imgSrc}
+            alt={item.title}
+            fill
+            loading="lazy"
+            sizes="(max-width: 768px) 85vw, (max-width: 1024px) 48vw, 25vw"
+            className="object-cover object-top"
+          />
+        </div>
+        <div className="py-4">
+          <h3 className="mb-2 text-base font-bold lg:text-lg">{item.title}</h3>
+          {description && (
+            <div
+              className="text-base [&_*]:!text-base [&_p]:mb-1.5 [&_p:last-child]:mb-0"
+              dangerouslySetInnerHTML={{ __html: description }}
+            />
+          )}
+        </div>
+      </article>
+    )
+  }
+
   return (
-    <section className="relative py-6 lg:py-20">
+    <section className="relative overflow-hidden py-6 lg:py-20">
       <div className="container">
         {title && (
           <Anim>
@@ -27,43 +63,35 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
           </Anim>
         )}
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
-          <Anim>
-            {items.map((item, idx) => {
-              const description = pickText(
-                locale,
-                item.description_en,
-                item.description_id
-              )
-              const imgSrc = resolveBlockImage(item.image)
+        {/* Desktop Grid */}
+        <div className="hidden grid-cols-1 gap-6 lg:grid lg:grid-cols-4">
+          <Anim>{items.map((item, idx) => renderCard(item, idx))}</Anim>
+        </div>
 
-              return (
-                <article key={idx} className="group relative">
-                  <div className="relative aspect-square overflow-hidden rounded-3xl">
-                    <Image
-                      src={imgSrc}
-                      alt={item.title}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 1024px) 100vw, 25vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <div className="py-4">
-                    <h3 className="mb-2 text-base font-bold lg:text-lg">
-                      {item.title}
-                    </h3>
-                    {description && (
-                      <div
-                        className="text-base [&_*]:!text-base [&_p]:mb-1.5 [&_p:last-child]:mb-0"
-                        dangerouslySetInnerHTML={{ __html: description }}
-                      />
-                    )}
-                  </div>
-                </article>
-              )
-            })}
-          </Anim>
+        {/* Mobile & Tablet Carousel */}
+        <div className="lg:hidden">
+          <Swiper
+            direction="horizontal"
+            slidesPerView={1.15}
+            spaceBetween={16}
+            breakpoints={{
+              420: {
+                slidesPerView: 1.15,
+                spaceBetween: 24,
+              },
+              768: {
+                slidesPerView: 2.1,
+                spaceBetween: 24,
+              },
+            }}
+            className="block !overflow-visible"
+          >
+            {items.map((item, idx) => (
+              <SwiperSlide key={`facility-slide-${idx}`}>
+                {renderCard(item, idx)}
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
       </div>
     </section>
