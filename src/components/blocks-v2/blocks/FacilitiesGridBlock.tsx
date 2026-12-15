@@ -27,7 +27,7 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
           </Anim>
         )}
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-4">
           <Anim>
             {items.map((item, idx) => {
               const description = pickText(
@@ -39,13 +39,13 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
 
               return (
                 <article key={idx} className="group relative">
-                  <div className="relative aspect-square overflow-hidden rounded-md">
+                  <div className="relative aspect-square overflow-hidden rounded-3xl">
                     <Image
                       src={imgSrc}
                       alt={item.title}
                       fill
                       loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      sizes="(max-width: 1024px) 100vw, 25vw"
                       className="object-cover object-top"
                     />
                   </div>
@@ -55,7 +55,7 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
                     </h3>
                     {description && (
                       <div
-                        className="text-base leading-relaxed [&_p]:mb-1.5 [&_p:last-child]:mb-0"
+                        className="text-base [&_*]:!text-base [&_p]:mb-1.5 [&_p:last-child]:mb-0"
                         dangerouslySetInnerHTML={{ __html: description }}
                       />
                     )}
