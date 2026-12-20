@@ -263,7 +263,9 @@ export default function Navbar({ isBackgroundWhite = false, children, disableLan
   ]
 
   const handleSearch = () => {
-    router.replace(`/search?q=${keyword}`)
+    const trimmed = keyword.trim()
+    if (!trimmed) return
+    router.replace(`/search?q=${encodeURIComponent(trimmed)}`)
   }
 
   const changeBackground = () => {

@@ -300,22 +300,33 @@ export function useGeneralSearch({
   media: string[]
   locale: string
 }) {
+  const trimmedSearch = search?.trim() || ""
+  const sortedMediaKey = [...media].sort().join(",")
+
   const getSearch = async (
-    page = 1,
-    search: string | null,
-    media: string[]
+    currentPage = 1,
+    query: string,
+    selectedMedia: string[]
   ) => {
-    const mediaParams = media.map((type) => `type[]=${type}`).join("&")
-    const res = await API.get(
-      `/general-search?lang=${locale}&limit=5&page=${page}&search=${search}&${mediaParams}`
-    )
+    const params = new URLSearchParams({
+      lang: locale,
+      limit: "10",
+      page: String(currentPage),
+      search: query,
+    })
+    selectedMedia.forEach((type) => {
+      if (type) params.append("type[]", type)
+    })
+
+    const res = await API.get(`/general-search?${params.toString()}`)
     return res.data.results
   }
 
   return useQuery({
-    queryKey: ["general-search", page, search],
-    queryFn: async () => await getSearch(page, search, media),
+    queryKey: ["general-search", locale, page, trimmedSearch, sortedMediaKey],
+    queryFn: async () => await getSearch(page, trimmedSearch, media),
     ...options,
+    enabled: Boolean(trimmedSearch) && (options?.enabled ?? true),
   })
 }
 

@@ -242,10 +242,13 @@ export type NewsCategory = {
 export type MetaSearchItem = {
   id: number | null
   type: string | null
+  subtype?: string | null
   title_id: string | null
   title_en: string | null
   slug: string | null
   site_url: string | null
+  url?: string | null
+  snippet?: string | null
   category: string | null
   section: string | null
   published_at: string | null

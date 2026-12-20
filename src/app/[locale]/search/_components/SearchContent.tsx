@@ -75,7 +75,7 @@ export default function SearchContent() {
   ])
   const [page, setPage] = useState(1)
 
-  const { data, refetch, isLoading, isFetching } = useGeneralSearch({
+  const { data, isLoading, isFetching } = useGeneralSearch({
     options: {
       enabled: true,
       placeholderData: keepPreviousData,
@@ -115,7 +115,13 @@ export default function SearchContent() {
   }
 
   const handleSearch = () => {
-    router.push(`/${locale}/search?q=${search}`)
+    const trimmed = search.trim()
+    if (!trimmed) return
+    setPage(1)
+    const params = new URLSearchParams()
+    params.set("q", trimmed)
+    media.forEach((type) => params.append("type[]", type))
+    router.push(`/${locale}/search?${params.toString()}`)
   }
 
   const handlePageChange = (newPage: number) => {
@@ -124,39 +130,68 @@ export default function SearchContent() {
   }
 
   const handleClickFilter = (category: string) => {
-    const updatedMedia: any = media.includes(category)
+    const updatedMedia: string[] = media.includes(category)
       ? media.filter((item) => item !== category)
       : [...media, category]
 
     setMedia(updatedMedia)
-    adjustSearchParams(searchParams, router, "type[]", updatedMedia)
+    setPage(1)
+    const newParams = new URLSearchParams(searchParams.toString())
+    newParams.delete("page")
+    newParams.delete("type[]")
+    updatedMedia.forEach((val) => {
+      if (val) newParams.append("type[]", val)
+    })
+    router.push(`?${newParams.toString()}`, { scroll: false })
   }
 
   const handleClearFilter = () => {
     setMedia([])
-    adjustSearchParams(searchParams, router, "type[]", "")
+    setPage(1)
+    const newParams = new URLSearchParams(searchParams.toString())
+    newParams.delete("page")
+    newParams.delete("type[]")
+    router.push(`?${newParams.toString()}`, { scroll: false })
+  }
+
+  const getResultBadgeLabel = (item: MetaSearchItem): string => {
+    if (item.subtype === "blog") return "Blog"
+    if (item.subtype === "articles-sustainability") return "Sustainability"
+    if (item.subtype === "products") return "Product"
+    if (item.type === "pages") return "Page"
+    if (item.type === "reports") return "Report"
+    if (item.type === "publication") return "Publication"
+    if (item.type === "article") return "Article"
+    if (item.type === "press") return "Press Release"
+    return item.type || ""
   }
 
   const handleClickItem = (item: MetaSearchItem) => {
     if (item.type !== null && ["article", "pages"].includes(item.type)) {
+      if (item.url) {
+        const cleanUrl = item.url.startsWith("/") ? item.url : `/${item.url}`
+        router.push(cleanUrl === "/" ? `/${locale}` : `/${locale}${cleanUrl}`)
+        return
+      }
       if (item.type === "article") {
         router.push(`/${locale}/news/${item.slug}`)
         return
       }
-      if (item.type === "pages") {
-        router.push(`/${locale}/${item.site_url}`)
+      if (item.type === "pages" && item.site_url) {
+        const cleanSiteUrl = item.site_url.replace(/^\/+/, "")
+        router.push(cleanSiteUrl ? `/${locale}/${cleanSiteUrl}` : `/${locale}`)
         return
       }
-      router.push(`/${locale}/${item.slug}`)
-      return
+      if (item.slug) {
+        router.push(`/${locale}/${item.slug}`)
+      }
     }
   }
 
   useEffect(() => {
-    if (searchParams.get("page")) {
-      setPage(Number(searchParams.get("page")))
-    }
-  }, [page, searchParams])
+    const pageParam = searchParams.get("page")
+    setPage(pageParam ? Number(pageParam) : 1)
+  }, [searchParams])
 
   useEffect(() => {
     if (searchParams.get("q")) {
@@ -166,19 +201,19 @@ export default function SearchContent() {
   }, [searchParams.get("q")])
 
   useEffect(() => {
-    if (searchParams.getAll("type[]")) {
+    if (searchParams.has("type[]")) {
       const mediaFromParams = searchParams
         .getAll("type[]")
         .filter((type) => type !== "")
 
-      // Update the media state with the extracted values
       setMedia(mediaFromParams)
-      refetch()
+    } else {
+      setMedia(["pages", "reports", "publication", "article", "press"])
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams])
 
-  const excludedSlugs = ["social-media"]
+  const excludedSlugs = ["social-media", "general-site"]
 
   return (
     <>
@@ -186,7 +221,7 @@ export default function SearchContent() {
         search={search}
         handleChange={handleChange}
         handleSearch={handleSearch}
-        totalResult={data?.total!}
+        totalResult={data?.total ?? 0}
       />
       <section className="container min-h-[600px] py-8 lg:pb-[114px] lg:pt-[64px]">
         <div className="flex flex-col lg:flex-row">
@@ -278,9 +313,9 @@ export default function SearchContent() {
                     !isFetching &&
                     data?.data
                       .filter((item) => !excludedSlugs.includes(item.slug!))
-                      .map((item) => (
+                      .map((item, idx) => (
                         <div
-                          key={item.id}
+                          key={`${item.type}-${item.id}-${item.url || item.slug || idx}`}
                           className={cn(
                             "flex flex-col justify-between border-b py-4 lg:flex-row lg:py-6",
                             ["article", "pages"].includes(item.type!) &&
@@ -290,7 +325,7 @@ export default function SearchContent() {
                         >
                           <div className="my-auto w-full text-sm font-bold lg:text-md">
                             <div className="flex flex-row text-sm font-semibold uppercase tracking-[1.4px] text-gray">
-                              <div>{item.type}</div>
+                              <div>{getResultBadgeLabel(item)}</div>
                               {item.type === "article" && item.published_at && (
                                 <div className="ml-auto text-sm font-normal tracking-normal text-[#828282]">
                                   {dateFormater(item.published_at)}
@@ -304,13 +339,10 @@ export default function SearchContent() {
                                 item.title_id
                               )}
                             </div>
-                            {item.meta[0]?.value && (
-                              <div
-                                className="mt-2 line-clamp-2 overflow-ellipsis text-sm font-normal"
-                                dangerouslySetInnerHTML={{
-                                  __html: item.meta[0]?.value,
-                                }}
-                              />
+                            {(item.snippet || item.meta?.[0]?.value) && (
+                              <div className="mt-2 line-clamp-2 overflow-ellipsis text-sm font-normal text-gray">
+                                {item.snippet || item.meta[0]?.value}
+                              </div>
                             )}
                           </div>
                           {getLocalizedContent(
