@@ -22,6 +22,11 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
   if (!title && items.length === 0) return null
 
   const renderCard = (item: FacilityGridItem, idx: number) => {
+    const itemTitle = pickText(
+      locale,
+      item.title_en || item.title,
+      item.title_id || item.title
+    )
     const description = pickText(
       locale,
       item.description_en,
@@ -34,7 +39,7 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
         <div className="relative aspect-square overflow-hidden rounded-3xl">
           <Image
             src={imgSrc}
-            alt={item.title}
+            alt={itemTitle}
             fill
             loading="lazy"
             sizes="(max-width: 768px) 85vw, (max-width: 1024px) 48vw, 25vw"
@@ -42,7 +47,7 @@ export const FacilitiesGridBlock: React.FC<FacilitiesGridBlockProps> = ({
           />
         </div>
         <div className="py-4">
-          <h3 className="mb-2 text-base font-bold lg:text-lg">{item.title}</h3>
+          <h3 className="mb-2 text-base font-bold lg:text-lg">{itemTitle}</h3>
           {description && (
             <div
               className="text-base [&_*]:!text-base [&_p]:mb-1.5 [&_p:last-child]:mb-0"

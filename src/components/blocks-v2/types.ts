@@ -58,11 +58,15 @@ export interface AsterHighlightCardData {
   cta_label_en: string
   cta_label_id: string
   cta_url: string
-  products: string[]
+  products?: string[]
+  products_en?: string[]
+  products_id?: string[]
 }
 
 export interface ProductGridItem {
-  title: string
+  title?: string
+  title_en?: string
+  title_id?: string
   subtitle_en: string
   subtitle_id: string
   image: string
@@ -94,7 +98,9 @@ export interface ProductionFlowDiagramData {
 }
 
 export interface FacilityGridItem {
-  title: string
+  title?: string
+  title_en?: string
+  title_id?: string
   description_en: string
   description_id: string
   image: string

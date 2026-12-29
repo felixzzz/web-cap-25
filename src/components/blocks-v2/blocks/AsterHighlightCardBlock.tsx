@@ -2,7 +2,7 @@ import React from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { AsterHighlightCardData, Locale } from "../types"
-import { isExternalHref, pickText, resolveLocaleHref } from "../utils"
+import { isExternalHref, pickList, pickText, resolveLocaleHref } from "../utils"
 
 interface AsterHighlightCardBlockProps {
   data: AsterHighlightCardData
@@ -21,6 +21,15 @@ export const AsterHighlightCardBlock: React.FC<
   const ctaLabel = pickText(locale, data.cta_label_en, data.cta_label_id)
   const href = resolveLocaleHref(locale, data.cta_url)
   const isExternal = href ? isExternalHref(href) : false
+  const enProducts =
+    data.products_en && data.products_en.length > 0
+      ? data.products_en
+      : data.products
+  const idProducts =
+    data.products_id && data.products_id.length > 0
+      ? data.products_id
+      : data.products
+  const products = pickList(locale, enProducts, idProducts)
 
   return (
     <section className="py-10 md:py-14">
@@ -68,7 +77,7 @@ export const AsterHighlightCardBlock: React.FC<
 
             <div className="lg:col-span-7">
               <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
-                {data.products.map((product, index) => (
+                {products.map((product, index) => (
                   <div
                     key={index}
                     className="text-base font-medium text-[#70B5E8] transition-colors hover:text-white md:text-lg"

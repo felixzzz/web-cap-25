@@ -41,6 +41,11 @@ export const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <Anim>
             {items.map((item, idx) => {
+              const itemTitle = pickText(
+                locale,
+                item.title_en || item.title,
+                item.title_id || item.title
+              )
               const subtitle = pickText(
                 locale,
                 item.subtitle_en,
@@ -60,7 +65,7 @@ export const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
                   <div className="absolute left-0 top-0 z-0 h-full w-full">
                     <Image
                       src={imgSrc}
-                      alt={item.title}
+                      alt={itemTitle}
                       fill
                       loading="lazy"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -75,7 +80,7 @@ export const ProductGridBlock: React.FC<ProductGridBlockProps> = ({
 
                   <div className="relative z-10 mt-auto rounded-3xl">
                     <h3 className="text-md font-bold text-white max-md:text-[18px] lg:text-xl">
-                      {item.title}
+                      {itemTitle}
                     </h3>
                     {subtitle && (
                       <div
