@@ -87,8 +87,8 @@ async function fetchAPI(
   }
 }
 
-export async function getPage(page: string) {
-  const data = await fetchAPI(`pages/${page}`, "GET")
+export async function getPage(page: string, options?: RequestInit) {
+  const data = await fetchAPI(`pages/${page}`, "GET", undefined, options)
   return data
 }
 

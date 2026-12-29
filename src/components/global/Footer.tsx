@@ -30,7 +30,7 @@ export async function Footer() {
 
   const linkFooter = [
     {
-      url: "/our-business/chemical-solutions",
+      url: "/our-business/energy-and-chemicals",
       label: tNavbar("for_polymer_customer"),
     },
     {
@@ -67,7 +67,10 @@ export async function Footer() {
           <div className="flex flex-col justify-between gap-8 lg:flex-row">
             <Anim>
               <div className="flex flex-col">
-                <Link href="#" className="flex items-center gap-2">
+                <Link
+                  href={absoluteUrl(`/${locale}`)}
+                  className="flex items-center gap-2"
+                >
                   <Image
                     src={logoChandraAsriWhite}
                     width={213.5}
