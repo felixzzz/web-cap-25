@@ -136,6 +136,11 @@ export type HttpGeneralResponse<T> = {
   storage_url: string
 }
 
+export type CaptchaResponse = {
+  captcha_id: string
+  image: string
+}
+
 export type BodyContactUs = {
   type?: string
   firstname?: string
@@ -144,6 +149,9 @@ export type BodyContactUs = {
   country?: string
   topic_id?: string
   message?: string
+  captcha_id: string
+  captcha_answer: string
+  website?: string
 }
 
 export type HomeProps = {
