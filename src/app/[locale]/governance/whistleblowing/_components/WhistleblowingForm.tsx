@@ -25,7 +25,8 @@ import { useState } from "react"
 import { Loader2 } from "lucide-react"
 import { Textarea } from "@/components/ui/textarea"
 import Anim from "@/components/global/Anim"
-import { CaptchaField } from "@/components/global/CaptchaField"
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3"
+import { RecaptchaProvider } from "@/components/global/RecaptchaProvider"
 import { CustomBreadcrumb } from "@/components/global/CustomBreadcrumb"
 import { MetaCover, MetaTopics } from "@/lib/fragment"
 import { useLocale } from "next-intl"
@@ -55,9 +56,6 @@ const contactFormSchema = z.object({
   message: z.string().min(1, {
     message: "Please enter your message.",
   }),
-  recaptcha_token: z.string().min(1, {
-    message: "Please verify that you are not a robot.",
-  }),
   website: z.string().optional(),
 })
 
@@ -70,11 +68,10 @@ const defaultValues = {
   country: undefined,
   topic_id: undefined,
   message: "",
-  recaptcha_token: "",
   website: "",
 }
 
-export default function WhistleblowingForm({
+function WhistleblowingFormInner({
   description_en,
   description_id,
   image_desktop_en,
@@ -91,22 +88,34 @@ export default function WhistleblowingForm({
 }: MetaCover & { topics: MetaTopics[] }) {
   const locale = useLocale()
   const [isLoading, setIsLoading] = useState(false)
-  const [captchaRefreshKey, setCaptchaRefreshKey] = useState(0)
+  const { executeRecaptcha } = useGoogleReCaptcha()
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues,
   })
 
   async function onSubmit(data: ContactFormValues) {
+    if (!executeRecaptcha) {
+      toast({
+        title: "Security verification is still loading. Please try again.",
+        duration: 3000,
+        variant: "destructive",
+      })
+      return
+    }
+
     try {
       setIsLoading(true)
-      await postContactUs(data)
+      const recaptcha_token = await executeRecaptcha("whistleblowing")
+      await postContactUs({
+        ...data,
+        recaptcha_token,
+      })
       toast({
         title: "Your message has been sent.",
         duration: 2000,
       })
       form.reset(defaultValues)
-      setCaptchaRefreshKey((prev) => prev + 1)
     } catch (error) {
       let message = "Your message failed to sent."
       if (axios.isAxiosError(error)) {
@@ -114,13 +123,8 @@ export default function WhistleblowingForm({
           message = "Too many attempts. Please try again in a minute."
         } else if (error.response?.data?.message) {
           message = error.response.data.message
-          if (error.response?.data?.error_code === "INVALID_CAPTCHA") {
-            form.setError("recaptcha_token", { message })
-          }
         }
       }
-      form.setValue("recaptcha_token", "")
-      setCaptchaRefreshKey((prev) => prev + 1)
       toast({
         title: message,
         duration: 3000,
@@ -360,16 +364,6 @@ export default function WhistleblowingForm({
                       {...form.register("website")}
                     />
                   </div>
-                  <FormField
-                    control={form.control}
-                    name="recaptcha_token"
-                    render={({ field }) => (
-                      <CaptchaField
-                        onChange={field.onChange}
-                        resetKey={captchaRefreshKey}
-                      />
-                    )}
-                  />
                   <div className="flex justify-end">
                     <Button
                       variant="primary"
@@ -393,5 +387,15 @@ export default function WhistleblowingForm({
         </div>
       </section>
     </>
+  )
+}
+
+export default function WhistleblowingForm(
+  props: MetaCover & { topics: MetaTopics[] }
+) {
+  return (
+    <RecaptchaProvider>
+      <WhistleblowingFormInner {...props} />
+    </RecaptchaProvider>
   )
 }

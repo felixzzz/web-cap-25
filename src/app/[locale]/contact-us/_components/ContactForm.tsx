@@ -26,7 +26,8 @@ import { useState } from "react"
 import { Loader2 } from "lucide-react"
 import { Textarea } from "@/components/ui/textarea"
 import Anim from "@/components/global/Anim"
-import { CaptchaField } from "@/components/global/CaptchaField"
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3"
+import { RecaptchaProvider } from "@/components/global/RecaptchaProvider"
 import { countryList } from "@/data/data"
 import { MetaContactUsBanner, MetaTopics } from "@/lib/fragment"
 import { useLocale, useTranslations } from "next-intl"
@@ -55,9 +56,6 @@ const contactFormSchema = z.object({
   message: z.string().min(1, {
     message: "Please enter your message.",
   }),
-  recaptcha_token: z.string().min(1, {
-    message: "Please verify that you are not a robot.",
-  }),
   website: z.string().optional(),
 })
 
@@ -70,11 +68,10 @@ const defaultValues = {
   country: "",
   topic_id: "",
   message: "",
-  recaptcha_token: "",
   website: "",
 }
 
-export default function ContactForm({
+function ContactFormInner({
   fax_en,
   fax_id,
   head_office_address_en,
@@ -97,7 +94,7 @@ export default function ContactForm({
 }: MetaContactUsBanner & { topics: MetaTopics[] }) {
   const locale = useLocale()
   const [isLoading, setIsLoading] = useState(false)
-  const [captchaRefreshKey, setCaptchaRefreshKey] = useState(0)
+  const { executeRecaptcha } = useGoogleReCaptcha()
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues,
@@ -105,15 +102,27 @@ export default function ContactForm({
   const tNavbar = useTranslations("navbar")
 
   async function onSubmit(data: ContactFormValues) {
+    if (!executeRecaptcha) {
+      toast({
+        title: "Security verification is still loading. Please try again.",
+        duration: 3000,
+        variant: "destructive",
+      })
+      return
+    }
+
     try {
       setIsLoading(true)
-      await postContactUs(data)
+      const recaptcha_token = await executeRecaptcha("contact_us")
+      await postContactUs({
+        ...data,
+        recaptcha_token,
+      })
       toast({
         title: "Your message has been sent.",
         duration: 2000,
       })
       form.reset(defaultValues)
-      setCaptchaRefreshKey((prev) => prev + 1)
     } catch (error) {
       let message = "Your message failed to sent."
       if (axios.isAxiosError(error)) {
@@ -121,13 +130,8 @@ export default function ContactForm({
           message = "Too many attempts. Please try again in a minute."
         } else if (error.response?.data?.message) {
           message = error.response.data.message
-          if (error.response?.data?.error_code === "INVALID_CAPTCHA") {
-            form.setError("recaptcha_token", { message })
-          }
         }
       }
-      form.setValue("recaptcha_token", "")
-      setCaptchaRefreshKey((prev) => prev + 1)
       toast({
         title: message,
         duration: 3000,
@@ -368,16 +372,6 @@ export default function ContactForm({
                   {...form.register("website")}
                 />
               </div>
-              <FormField
-                control={form.control}
-                name="recaptcha_token"
-                render={({ field }) => (
-                  <CaptchaField
-                    onChange={field.onChange}
-                    resetKey={captchaRefreshKey}
-                  />
-                )}
-              />
               <div className="flex justify-end">
                 <Button
                   variant="primary"
@@ -399,5 +393,15 @@ export default function ContactForm({
         </Anim>
       </div>
     </section>
+  )
+}
+
+export default function ContactForm(
+  props: MetaContactUsBanner & { topics: MetaTopics[] }
+) {
+  return (
+    <RecaptchaProvider>
+      <ContactFormInner {...props} />
+    </RecaptchaProvider>
   )
 }
