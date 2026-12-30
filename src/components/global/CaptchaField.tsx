@@ -79,7 +79,7 @@ export function CaptchaField({
             disabled={isLoading || disabled}
             aria-label="Refresh security code"
             title="Refresh security code"
-            className="h-[48px] w-[48px] shrink-0"
+            className="h-[48px] w-[48px] shrink-0 rounded-md border-input bg-white text-slate-700 hover:bg-slate-100 hover:text-slate-900"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
           </Button>
