@@ -26,7 +26,11 @@ import { Loader2 } from "lucide-react"
 import { Textarea } from "@/components/ui/textarea"
 import Anim from "@/components/global/Anim"
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3"
-import { RecaptchaProvider } from "@/components/global/RecaptchaProvider"
+import {
+  RECAPTCHA_VERSION,
+  RecaptchaProvider,
+  RecaptchaV2Field,
+} from "@/components/global/RecaptchaProvider"
 import { CustomBreadcrumb } from "@/components/global/CustomBreadcrumb"
 import { MetaCover, MetaTopics } from "@/lib/fragment"
 import { useLocale } from "next-intl"
@@ -56,6 +60,7 @@ const contactFormSchema = z.object({
   message: z.string().min(1, {
     message: "Please enter your message.",
   }),
+  recaptcha_token: z.string().optional(),
   website: z.string().optional(),
 })
 
@@ -68,6 +73,7 @@ const defaultValues = {
   country: undefined,
   topic_id: undefined,
   message: "",
+  recaptcha_token: "",
   website: "",
 }
 
@@ -88,6 +94,7 @@ function WhistleblowingFormInner({
 }: MetaCover & { topics: MetaTopics[] }) {
   const locale = useLocale()
   const [isLoading, setIsLoading] = useState(false)
+  const [recaptchaResetKey, setRecaptchaResetKey] = useState(0)
   const { executeRecaptcha } = useGoogleReCaptcha()
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -95,18 +102,29 @@ function WhistleblowingFormInner({
   })
 
   async function onSubmit(data: ContactFormValues) {
-    if (!executeRecaptcha) {
-      toast({
-        title: "Security verification is still loading. Please try again.",
-        duration: 3000,
-        variant: "destructive",
-      })
-      return
+    let recaptcha_token = data.recaptcha_token || ""
+
+    if (RECAPTCHA_VERSION === "v2") {
+      if (!recaptcha_token) {
+        form.setError("recaptcha_token", {
+          message: "Please verify that you are not a robot.",
+        })
+        return
+      }
+    } else {
+      if (!executeRecaptcha) {
+        toast({
+          title: "Security verification is still loading. Please try again.",
+          duration: 3000,
+          variant: "destructive",
+        })
+        return
+      }
+      recaptcha_token = await executeRecaptcha("whistleblowing")
     }
 
     try {
       setIsLoading(true)
-      const recaptcha_token = await executeRecaptcha("whistleblowing")
       await postContactUs({
         ...data,
         recaptcha_token,
@@ -116,6 +134,9 @@ function WhistleblowingFormInner({
         duration: 2000,
       })
       form.reset(defaultValues)
+      if (RECAPTCHA_VERSION === "v2") {
+        setRecaptchaResetKey((prev) => prev + 1)
+      }
     } catch (error) {
       let message = "Your message failed to sent."
       if (axios.isAxiosError(error)) {
@@ -123,7 +144,17 @@ function WhistleblowingFormInner({
           message = "Too many attempts. Please try again in a minute."
         } else if (error.response?.data?.message) {
           message = error.response.data.message
+          if (
+            RECAPTCHA_VERSION === "v2" &&
+            error.response?.data?.error_code === "INVALID_CAPTCHA"
+          ) {
+            form.setError("recaptcha_token", { message })
+          }
         }
+      }
+      if (RECAPTCHA_VERSION === "v2") {
+        form.setValue("recaptcha_token", "")
+        setRecaptchaResetKey((prev) => prev + 1)
       }
       toast({
         title: message,
@@ -364,6 +395,18 @@ function WhistleblowingFormInner({
                       {...form.register("website")}
                     />
                   </div>
+                  {RECAPTCHA_VERSION === "v2" && (
+                    <FormField
+                      control={form.control}
+                      name="recaptcha_token"
+                      render={({ field }) => (
+                        <RecaptchaV2Field
+                          onChange={field.onChange}
+                          resetKey={recaptchaResetKey}
+                        />
+                      )}
+                    />
+                  )}
                   <div className="flex justify-end">
                     <Button
                       variant="primary"
