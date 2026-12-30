@@ -88,7 +88,7 @@ export function CaptchaField({
           <Input
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="Enter the letters shown"
+            placeholder="Enter the code (case-sensitive)"
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="none"
