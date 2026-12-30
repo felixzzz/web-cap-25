@@ -2,7 +2,6 @@ import { API_URL } from "./constant"
 import { MetaDocumentItem, Post, PostManagement } from "./fragment"
 import {
   BodyContactUs,
-  CaptchaResponse,
   DynamicProps,
   HttpHandlerResponse,
   PaginationHandlerResponse,
@@ -149,13 +148,6 @@ export async function getDocumentsCategories(query: string) {
 
 export async function getPostCategories(query: string) {
   const data = await fetchAPI(`posts/categories${query}`, "GET")
-  return data
-}
-
-export async function getCaptcha(): Promise<CaptchaResponse> {
-  const { data } = await API.get<CaptchaResponse>(`captcha`, {
-    headers: { "Cache-Control": "no-cache" },
-  })
   return data
 }
 

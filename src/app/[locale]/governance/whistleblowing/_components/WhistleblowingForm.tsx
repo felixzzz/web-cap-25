@@ -21,7 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import { Loader2 } from "lucide-react"
 import { Textarea } from "@/components/ui/textarea"
 import Anim from "@/components/global/Anim"
@@ -55,11 +55,8 @@ const contactFormSchema = z.object({
   message: z.string().min(1, {
     message: "Please enter your message.",
   }),
-  captcha_id: z.string().min(1, {
-    message: "Security code failed to load. Please refresh.",
-  }),
-  captcha_answer: z.string().min(1, {
-    message: "Please enter the security code.",
+  recaptcha_token: z.string().min(1, {
+    message: "Please verify that you are not a robot.",
   }),
   website: z.string().optional(),
 })
@@ -73,8 +70,7 @@ const defaultValues = {
   country: undefined,
   topic_id: undefined,
   message: "",
-  captcha_id: "",
-  captcha_answer: "",
+  recaptcha_token: "",
   website: "",
 }
 
@@ -101,13 +97,6 @@ export default function WhistleblowingForm({
     defaultValues,
   })
 
-  const handleCaptchaIdChange = useCallback(
-    (captchaId: string) => {
-      form.setValue("captcha_id", captchaId, { shouldValidate: false })
-    },
-    [form]
-  )
-
   async function onSubmit(data: ContactFormValues) {
     try {
       setIsLoading(true)
@@ -126,11 +115,11 @@ export default function WhistleblowingForm({
         } else if (error.response?.data?.message) {
           message = error.response.data.message
           if (error.response?.data?.error_code === "INVALID_CAPTCHA") {
-            form.setError("captcha_answer", { message })
+            form.setError("recaptcha_token", { message })
           }
         }
       }
-      form.setValue("captcha_answer", "")
+      form.setValue("recaptcha_token", "")
       setCaptchaRefreshKey((prev) => prev + 1)
       toast({
         title: message,
@@ -373,14 +362,11 @@ export default function WhistleblowingForm({
                   </div>
                   <FormField
                     control={form.control}
-                    name="captcha_answer"
+                    name="recaptcha_token"
                     render={({ field }) => (
                       <CaptchaField
-                        value={field.value}
                         onChange={field.onChange}
-                        onCaptchaIdChange={handleCaptchaIdChange}
-                        refreshKey={captchaRefreshKey}
-                        disabled={isLoading}
+                        resetKey={captchaRefreshKey}
                       />
                     )}
                   />
