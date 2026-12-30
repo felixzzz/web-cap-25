@@ -21,10 +21,11 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import { Loader2 } from "lucide-react"
 import { Textarea } from "@/components/ui/textarea"
 import Anim from "@/components/global/Anim"
+import { CaptchaField } from "@/components/global/CaptchaField"
 import { CustomBreadcrumb } from "@/components/global/CustomBreadcrumb"
 import { MetaCover, MetaTopics } from "@/lib/fragment"
 import { useLocale } from "next-intl"
@@ -32,6 +33,7 @@ import { assetUrl, getLocalizedContent, isContentActive } from "@/lib/utils"
 import { countryList } from "@/data/data"
 import { postContactUs } from "@/lib/api"
 import { toast } from "@/components/ui/use-toast"
+import axios from "axios"
 
 const contactFormSchema = z.object({
   type: z.string(),
@@ -53,6 +55,13 @@ const contactFormSchema = z.object({
   message: z.string().min(1, {
     message: "Please enter your message.",
   }),
+  captcha_id: z.string().min(1, {
+    message: "Security code failed to load. Please refresh.",
+  }),
+  captcha_answer: z.string().min(1, {
+    message: "Please enter the security code.",
+  }),
+  website: z.string().optional(),
 })
 
 type ContactFormValues = z.infer<typeof contactFormSchema>
@@ -64,6 +73,9 @@ const defaultValues = {
   country: undefined,
   topic_id: undefined,
   message: "",
+  captcha_id: "",
+  captcha_answer: "",
+  website: "",
 }
 
 export default function WhistleblowingForm({
@@ -83,10 +95,18 @@ export default function WhistleblowingForm({
 }: MetaCover & { topics: MetaTopics[] }) {
   const locale = useLocale()
   const [isLoading, setIsLoading] = useState(false)
+  const [captchaRefreshKey, setCaptchaRefreshKey] = useState(0)
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues,
   })
+
+  const handleCaptchaIdChange = useCallback(
+    (captchaId: string) => {
+      form.setValue("captcha_id", captchaId, { shouldValidate: false })
+    },
+    [form]
+  )
 
   async function onSubmit(data: ContactFormValues) {
     try {
@@ -96,11 +116,25 @@ export default function WhistleblowingForm({
         title: "Your message has been sent.",
         duration: 2000,
       })
-      form.reset()
+      form.reset(defaultValues)
+      setCaptchaRefreshKey((prev) => prev + 1)
     } catch (error) {
+      let message = "Your message failed to sent."
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 429) {
+          message = "Too many attempts. Please try again in a minute."
+        } else if (error.response?.data?.message) {
+          message = error.response.data.message
+          if (error.response?.data?.error_code === "INVALID_CAPTCHA") {
+            form.setError("captcha_answer", { message })
+          }
+        }
+      }
+      form.setValue("captcha_answer", "")
+      setCaptchaRefreshKey((prev) => prev + 1)
       toast({
-        title: "Your message failed to sent.",
-        duration: 2000,
+        title: message,
+        duration: 3000,
         variant: "destructive",
       })
     } finally {
@@ -323,10 +357,38 @@ export default function WhistleblowingForm({
                       </FormItem>
                     )}
                   />
+                  {/* Honeypot field - hidden from real users */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-[-9999px] h-0 w-0 overflow-hidden opacity-0"
+                  >
+                    <label htmlFor="whistleblowing-website">Website</label>
+                    <input
+                      id="whistleblowing-website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      {...form.register("website")}
+                    />
+                  </div>
+                  <FormField
+                    control={form.control}
+                    name="captcha_answer"
+                    render={({ field }) => (
+                      <CaptchaField
+                        value={field.value}
+                        onChange={field.onChange}
+                        onCaptchaIdChange={handleCaptchaIdChange}
+                        refreshKey={captchaRefreshKey}
+                        disabled={isLoading}
+                      />
+                    )}
+                  />
                   <div className="flex justify-end">
                     <Button
                       variant="primary"
                       type="submit"
+                      disabled={isLoading}
                       className="w-full max-w-[148px] text-white"
                     >
                       {isLoading && (
